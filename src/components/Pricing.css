@@ -72,7 +72,7 @@
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   gap: 24px;
   margin-bottom: 60px;
   position: relative;
@@ -193,13 +193,6 @@
   margin: 8px 0 0;
 }
 
-.pricing-trial {
-  color: var(--neon-cyan);
-  font-size: 0.85rem;
-  margin-bottom: 20px;
-  font-weight: 600;
-}
-
 .pricing-features {
   list-style: none;
   margin: 0 0 24px;
@@ -236,66 +229,6 @@
   margin-top: 12px;
 }
 
-.perpetual-callout {
-  border: 2px solid var(--border-strong);
-  background: linear-gradient(135deg, rgba(208, 0, 255, 0.05), rgba(0, 240, 255, 0.03));
-  backdrop-filter: blur(10px);
-  padding: 40px;
-  border-radius: 16px;
-  margin-bottom: 32px;
-  position: relative;
-  z-index: 1;
-}
-
-.perpetual-content h3 {
-  color: var(--neon-cyan);
-  margin-bottom: 12px;
-}
-
-.perpetual-comparison {
-  display: grid;
-  gap: 16px;
-  margin: 28px 0;
-}
-
-.comparison-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 16px;
-  align-items: center;
-}
-
-.comparison-label {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.comparison-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.comparison-item .label {
-  color: var(--text-tertiary);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.comparison-item .value {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-.comparison-item.highlight {
-  padding: 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  background: rgba(0, 240, 255, 0.05);
-}
-
 .pricing-note {
   text-align: center;
   color: var(--text-secondary);
@@ -305,10 +238,6 @@
 }
 
 @media (max-width: 1024px) {
-  .pricing-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .pricing-card-highlighted {
     transform: scale(1);
   }
@@ -323,25 +252,8 @@
     width: 100%;
   }
 
-  .pricing-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
   .pricing-card {
     padding: 24px;
   }
 
-  .perpetual-callout {
-    padding: 24px;
-  }
-
-  .comparison-row {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .comparison-item.highlight {
-    margin-top: 12px;
-  }
 }

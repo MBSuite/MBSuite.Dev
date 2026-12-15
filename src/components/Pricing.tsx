@@ -13,7 +13,6 @@ export default function Pricing() {
     description: string
     priceMonthly: number
     priceYearly: number
-    pricePerpetual: number
     currencySymbol: string
     features: string[]
     ctaText: string
@@ -69,11 +68,7 @@ export default function Pricing() {
         <div className="pricing-grid">
           {tiers.map((tier) => {
             const currentPrice =
-              billingCycle === 'monthly'
-                ? tier.priceMonthly
-                : billingCycle === 'yearly'
-                  ? tier.priceYearly
-                  : tier.pricePerpetual
+              billingCycle === 'monthly' ? tier.priceMonthly : tier.priceYearly
 
             return (
               <article
@@ -107,8 +102,6 @@ export default function Pricing() {
                   )}
                 </div>
 
-                <p className="pricing-trial">{pricing.notes.trialNote}</p>
-
                 <ul className="pricing-features neon-features">
                   {tier.features.map((feature) => (
                     <li key={feature}>
@@ -125,37 +118,6 @@ export default function Pricing() {
               </article>
             )
           })}
-        </div>
-
-        {/* Perpetual License Callout */}
-        <div className="perpetual-callout">
-          <div className="perpetual-content">
-            <h3>{pricing.perpetualCallout.title}</h3>
-            <p>{pricing.perpetualCallout.subtitle}</p>
-
-            <div className="perpetual-comparison">
-              {pricing.perpetualCallout.comparison.map(
-                (item: { label: string; cloud: string; perpetual: string }) => (
-                  <div key={item.label} className="comparison-row">
-                    <div className="comparison-label">{item.label}</div>
-                    <div className="comparison-item">
-                      <span className="label">Cloud</span>
-                      <span className="value">{item.cloud}</span>
-                    </div>
-                    <div className="comparison-item highlight">
-                      <span className="label">Perpetual</span>
-                      <span className="value">{item.perpetual}</span>
-                    </div>
-                  </div>
-                )
-              )}
-            </div>
-
-            <a href={pricing.perpetualCallout.ctaLink} className="btn-neon btn-neon-fill">
-              {pricing.perpetualCallout.cta}
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
         </div>
 
         <p className="pricing-note">{pricing.notes.supportNote}</p>

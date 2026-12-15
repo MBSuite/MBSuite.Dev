@@ -10,6 +10,10 @@ export default function CapabilityShowcase() {
   const { t } = useTranslation()
   const sectionData = t('features', { returnObjects: true }) as any
   const items = sectionData?.items as Feature[] | undefined
+  const operatingModes = sectionData?.operatingModes as {
+    heading: string
+    items: Feature[]
+  } | undefined
 
   if (!items || items.length === 0) return null
 
@@ -49,6 +53,20 @@ export default function CapabilityShowcase() {
             ))}
           </div>
         </div>
+
+        {operatingModes && (
+          <div className="capabilities-group">
+            <h3 className="group-title">{operatingModes.heading}</h3>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {operatingModes.items.map((item) => (
+                <article key={item.title} className="addon-card">
+                  <h4>{item.title}</h4>
+                  <p>{item.desc}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )

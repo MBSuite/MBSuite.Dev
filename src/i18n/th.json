@@ -352,9 +352,26 @@
       },
       {
         "title": "ความปลอดภัยและสิทธิ์",
-        "desc": "แยกข้อมูลแต่ละบริษัทและกำหนดสิทธิ์ผู้ใช้ตามบทบาท รองรับสิทธิ์ใช้งานแบบ Subscription หรือ Perpetual"
+        "desc": "แยกข้อมูลแต่ละบริษัทและกำหนดสิทธิ์ผู้ใช้ตามบทบาท รองรับการใช้งานแบบ Subscription"
       }
-    ]
+    ],
+    "operatingModes": {
+      "heading": "รูปแบบการใช้งานและการเชื่อมต่อ",
+      "items": [
+        {
+          "title": "ใช้งาน Online บน Cloud",
+          "desc": "เข้าใช้งานผ่านอินเทอร์เน็ตโดยไม่ต้องดูแลเซิร์ฟเวอร์เอง การเชื่อมต่อบริการภายนอกต้องตั้งค่าและใช้อินเทอร์เน็ต"
+        },
+        {
+          "title": "รองรับ Offline แบบ On-Premise",
+          "desc": "ติดตั้งระบบในสภาพแวดล้อมขององค์กรและตรวจสอบ license แบบออฟไลน์ได้ การเชื่อมต่อ Cloud และบริการภายนอกยังต้องใช้อินเทอร์เน็ต; offline sync ของรายการยังไม่เปิดใช้งาน"
+        },
+        {
+          "title": "มี MCP Server ในตัว",
+          "desc": "Micro-Business-Admin มี MCP Server สำหรับเชื่อมต่อ MCP client และเรียกใช้ tools ที่เปิดให้ตามสิทธิ์ผู้ดูแล โดยตรวจ session และ permission เดิมของระบบ"
+        }
+      ]
+    }
   },
   "businessFlow": {
     "kicker": "จากงานประจำวันสู่ภาพรวม",
@@ -390,119 +407,160 @@
       },
       {
         "title": "เลือกวิธีใช้งานต่อ",
-        "desc": "เลือก Subscription รายปี หรือสอบถามทีมงานเรื่องสิทธิ์ Perpetual และโมดูลเสริม"
+        "desc": "เลือก Subscription รายเดือนหรือรายปี ราคาฮาร์ดแวร์ไม่รวมในแพ็กเกจ"
       }
     ]
   },
   "pricing": {
     "kicker": "แพ็กเกจราคา",
-    "title": "ราคาแบบง่ายและชัดเจน สำหรับทุกธุรกิจ",
-    "subtitle": "เลือกแพ็กเกจที่เหมาะกับธุรกิจของคุณ ทุกแพ็กเกจมีทดลองใช้ฟรี 30 วัน",
+    "title": "เลือกระบบหรือแพ็กเกจที่เหมาะกับธุรกิจ",
+    "subtitle": "ราคาแนะนำสำหรับซอฟต์แวร์รายระบบและแพ็กเกจรวม เลือกชำระรายเดือนหรือรายปี (จ่าย 10 เดือน ใช้ 12 เดือน)",
     "billingToggle": {
       "monthly": "ชำระรายเดือน",
       "yearly": "ชำระรายปี",
-      "saveBadge": "ประหยัด 17%"
+      "saveBadge": "ใช้ฟรี 2 เดือน"
     },
     "tiers": [
       {
-        "id": "starter",
-        "name": "Starter",
-        "tagline": "เริ่มร้านเดียว ครบทุกงานหน้าร้าน",
-        "description": "เหมาะสำหรับร้านค้าเล็ก ๆ และร้านบริการอิสระ มีเฉพาะ Suite เดียวตรงกับประเภทธุรกิจคุณ",
-        "priceMonthly": 350,
-        "priceYearly": 3500,
-        "pricePerpetual": 9900,
-        "currencySymbol": "฿",
-        "features": [
-          "โมดูล Suite เดียวแบบสมบูรณ์",
-          "สนับสนุนพนักงานได้ 10 คน",
-          "รายงานยอดขาย รายวัน/รายเดือน",
-          "สำรองข้อมูลอัตโนมัติ Google Drive",
-          "สนับสนุนอีเมล แบบรับไวก่อน",
-          "อัปเดตและแก้ไขข้อบกพร่องฟรี"
-        ],
-        "ctaText": "ทดลองใช้ฟรี",
-        "ctaLink": "https://micro-business-suite.vercel.app/register",
-        "highlighted": false
-      },
-      {
-        "id": "professional",
-        "name": "Professional",
-        "tagline": "ปิดบัญชีและเตรียมภาษีได้จบในระบบ",
-        "description": "ระบบบัญชีและเอกสารพร้อม AI ช่วยเหลือ เหมาะสำหรับฟรีแลนซ์ ที่ปรึกษา และธุรกิจที่เน้นบัญชี",
-        "priceMonthly": 500,
+        "id": "core",
+        "name": "Core",
+        "tagline": "บัญชีและการจัดการธุรกิจ",
+        "description": "ระบบบัญชีและเอกสารส่วนกลางสำหรับธุรกิจ",
+        "priceMonthly": 490,
         "priceYearly": 4900,
-        "pricePerpetual": 14900,
         "currencySymbol": "฿",
         "features": [
-          "ระบบบัญชีส่วนกลาง (Core)",
-          "AI Auditor + AI Chat",
-          "ใบเสนอราคา ใบแจ้งหนี้ ใบเสร็จรับเงิน",
-          "บันทึกหลายบัญชี (Multi-GL)",
-          "รายงานภาษี VAT/WHT",
-          "พร้อมสำหรับ RD-API ยื่นภาษี",
-          "เชื่อม Google Workspace",
-          "สนับสนุนฉุกเฉิน"
+          "ระบบบัญชีและเอกสารส่วนกลาง",
+          "จัดการรายการและรายงาน",
+          "แยกข้อมูลและสิทธิ์ตามบริษัท"
         ],
-        "ctaText": "ทดลองใช้ฟรี",
+        "ctaText": "เริ่มสมัครใช้งาน",
         "ctaLink": "https://micro-business-suite.vercel.app/register",
         "highlighted": false
       },
       {
-        "id": "complete",
-        "name": "Complete Bundle",
-        "tagline": "ขายหน้าร้าน บัญชีเข้าเอง",
-        "description": "ระบบบัญชี Core + Suite เดียว เชื่อมต่อการดำเนินงานร้านเข้ากับบัญชีอัตโนมัติ เหมาะสำหรับธุรกิจที่เติบโต",
-        "priceMonthly": 750,
-        "priceYearly": 7500,
-        "pricePerpetual": 19900,
+        "id": "retail",
+        "name": "Retail",
+        "tagline": "ร้านค้าปลีก",
+        "description": "จัดการสินค้าและงานขายหน้าร้าน",
+        "priceMonthly": 390,
+        "priceYearly": 3900,
         "currencySymbol": "฿",
         "features": [
-          "⭐ ทั้งหมดใน Professional",
-          "บวก Suite เดียว (F&B, Retail, Hotel, Rental, Service, Pharmacy)",
-          "ยอดขายหน้าร้านลงบัญชีเอง ไม่ต้องคีย์ซ้ำ",
-          "AI สรุปกำไรรายวัน",
-          "ส่วนลด Multi-suite (-20% ต่อ Suite เพิ่ม)",
-          "สนับสนุน Premium ฉุกเฉิน",
-          "ปรึกษาร่วมวางแผนธุรกิจรายปี"
+          "จัดการสินค้าและสต็อก",
+          "บันทึกการขายหน้าร้าน",
+          "ดูข้อมูลการขาย"
         ],
-        "ctaText": "ทดลองใช้ฟรี",
-        "ctaLink": "https://micro-business-suite.vercel.app/register",
-        "highlighted": true
+        "ctaText": "เริ่มสมัครใช้งาน",
+        "ctaLink": "https://micro-business-retail.vercel.app/register",
+        "highlighted": false
+      },
+      {
+        "id": "rental",
+        "name": "Rental",
+        "tagline": "ธุรกิจให้เช่า",
+        "description": "ติดตามทรัพย์สินและการเช่า",
+        "priceMonthly": 290,
+        "priceYearly": 2900,
+        "currencySymbol": "฿",
+        "features": [
+          "จัดการทรัพย์สินให้เช่า",
+          "ติดตามผู้เช่าและสัญญา",
+          "ติดตามสถานะการเช่า"
+        ],
+        "ctaText": "เริ่มสมัครใช้งาน",
+        "ctaLink": "https://micro-business-rental.vercel.app/register",
+        "highlighted": false
+      },
+      {
+        "id": "pharmacy",
+        "name": "Pharmacy",
+        "tagline": "ร้านขายยา",
+        "description": "จัดการสินค้าและสต็อกร้านขายยา",
+        "priceMonthly": 390,
+        "priceYearly": 3900,
+        "currencySymbol": "฿",
+        "features": [
+          "จัดการสินค้าและสต็อกยา",
+          "ติดตามล็อตและวันหมดอายุ",
+          "ดูรายการสินค้าและสต็อก"
+        ],
+        "ctaText": "เริ่มสมัครใช้งาน",
+        "ctaLink": "https://micro-business-pharmacy.vercel.app/register",
+        "highlighted": false
+      },
+      {
+        "id": "hotel",
+        "name": "Hotel",
+        "tagline": "โรงแรมและที่พัก",
+        "description": "จัดการงานหลักของที่พัก",
+        "priceMonthly": 690,
+        "priceYearly": 6900,
+        "currencySymbol": "฿",
+        "features": [
+          "จัดการห้องพักและข้อมูลผู้เข้าพัก",
+          "จัดการการจอง",
+          "ติดตามสถานะห้องพัก"
+        ],
+        "ctaText": "เริ่มสมัครใช้งาน",
+        "ctaLink": "https://micro-business-hotel.vercel.app/register",
+        "highlighted": false
+      },
+      {
+        "id": "fnb",
+        "name": "F&B",
+        "tagline": "ร้านอาหารและเครื่องดื่ม",
+        "description": "จัดการงานหน้าร้านอาหาร",
+        "priceMonthly": 490,
+        "priceYearly": 4900,
+        "currencySymbol": "฿",
+        "features": [
+          "จัดการโต๊ะและรายการสั่งอาหาร",
+          "บันทึกการขายและการชำระเงิน",
+          "จัดการเมนู"
+        ],
+        "ctaText": "เริ่มสมัครใช้งาน",
+        "ctaLink": "https://micro-business-fnb.vercel.app/register",
+        "highlighted": false
+      },
+      {
+        "id": "service",
+        "name": "Service",
+        "tagline": "ธุรกิจบริการ",
+        "description": "จัดการบริการ นัดหมาย และสัญญา",
+        "priceMonthly": 290,
+        "priceYearly": 2900,
+        "currencySymbol": "฿",
+        "features": [
+          "จัดการรายการบริการ",
+          "ติดตามนัดหมายและงาน",
+          "ติดตามสัญญาบริการ"
+        ],
+        "ctaText": "เริ่มสมัครใช้งาน",
+        "ctaLink": "https://micro-business-service.vercel.app/register",
+        "highlighted": false
+      },
+      {
+        "id": "bundle",
+        "name": "ครบชุด 7 ระบบ",
+        "tagline": "Core + 6 ระบบธุรกิจ",
+        "description": "ชุดซอฟต์แวร์ MBSuite ครบทุกระบบในราคาแพ็กเกจรวม",
+        "priceMonthly": 2390,
+        "priceYearly": 23900,
+        "currencySymbol": "฿",
+        "features": [
+          "MBSuite Core",
+          "Retail, Rental, Pharmacy, Hotel, F&B และ Service",
+          "ราคาแพ็กเกจรวมสำหรับซอฟต์แวร์ทั้ง 7 ระบบ"
+        ],
+        "ctaText": "สอบถามแพ็กเกจรวม",
+        "ctaLink": "https://lin.ee/pg0Cn6v",
+        "highlighted": true,
+        "badge": "คุ้มค่าสำหรับใช้ครบชุด"
       }
     ],
-    "perpetualCallout": {
-      "title": "💡 เป็นเจ้าของระบบ - Perpetual License",
-      "subtitle": "เทียบราคา Complete (750฿/เดือน) กับเจ้าของระบบตลอดไป",
-      "comparison": [
-        {
-          "label": "ค่าใช้จ่าย 3 ปี",
-          "cloud": "27,000 บาท",
-          "perpetual": "19,900 บาท"
-        },
-        {
-          "label": "หลังจาก 3 ปี",
-          "cloud": "ยังคงจ่ายต่อไป",
-          "perpetual": "ใช้ฟรีตลอดไป"
-        },
-        {
-          "label": "ที่จัดเก็บข้อมูล",
-          "cloud": "เซิร์ฟเวอร์ผู้ให้บริการ",
-          "perpetual": "เซิร์ฟเวอร์ของคุณ"
-        },
-        {
-          "label": "เหมาะสำหรับ",
-          "cloud": "ใช้ระยะสั้น",
-          "perpetual": "ใช้ระยะยาว"
-        }
-      ],
-      "cta": "สอบถาม Perpetual License",
-      "ctaLink": "https://docs.google.com/forms/d/e/1FAIpQLScINJ7ZxkrgNqsXSsQ4mMOTNs0Q6uk46QBLuUcAJKWmx3_GjA/viewform"
-    },
     "notes": {
-      "trialNote": "ไม่ต้องใส่บัตรเครดิต เข้าถึงฟีเจอร์ทั้งหมดได้",
-      "supportNote": "ทุกแพ็กเกจมี Community Support มี Professional & Complete มีสนับสนุนฉุกเฉิน",
-      "customNote": "ต้องการอะไรพิเศษ? ติดต่อทีมงานเพื่อพูดคุยเรื่องวิธีแก้ปัญหาที่กำหนดเอง"
+      "supportNote": "ราคาเป็นข้อเสนอแนะสำหรับแพ็กเกจเปิดตลาด โปรดยืนยันราคาและการเปิดใช้งานกับทีมก่อนชำระเงิน ไม่รวมฮาร์ดแวร์และ VAT 7% การสมัคร Subscription ไม่ใช่การโอนกรรมสิทธิ์ทรัพย์สินทางปัญญา"
     }
   },
   "infoContent": {
@@ -569,8 +627,8 @@
         "a": "มี AI Chat สำหรับช่วยตอบคำถาม และ AI Audit สำหรับช่วยชี้รายการที่ควรตรวจสอบ ผลลัพธ์เป็นข้อมูลประกอบการพิจารณา ไม่ใช่คำแนะนำวิชาชีพหรือการยืนยันความถูกต้องทางบัญชี"
       },
       {
-        "q": "ต้องสมัคร Subscription เท่านั้นหรือไม่?",
-        "a": "ไม่จำเป็น นอกจาก Subscription รายปี ยังมีสิทธิ์ใช้งานแบบ Perpetual โดยติดต่อทีมงานเพื่อสอบถามรายละเอียด"
+        "q": "ราคาแพ็กเกจรวมฮาร์ดแวร์หรือไม่?",
+        "a": "ไม่รวม ราคาแสดงเฉพาะซอฟต์แวร์และไม่รวมอุปกรณ์ เช่น POS คอมพิวเตอร์ เครื่องสแกนบาร์โค้ด และเครื่องพิมพ์ รวมถึงไม่รวม VAT 7% การซื้อสิทธิ์ติดตั้งเองหรือการโอนทรัพย์สินทางปัญญาเป็นข้อตกลงแยกจาก Subscription"
       },
       {
         "q": "สามารถติดตั้งระบบเองได้หรือไม่?",

@@ -352,9 +352,26 @@
       },
       {
         "title": "Security & Access",
-        "desc": "Separate company data and set role-based access, with subscription and perpetual licensing options."
+        "desc": "Separate company data and set role-based access, with subscription access."
       }
-    ]
+    ],
+    "operatingModes": {
+      "heading": "Deployment and integrations",
+      "items": [
+        {
+          "title": "Online cloud access",
+          "desc": "Access the hosted system over the internet without managing your own server. External service integrations require configuration and an internet connection."
+        },
+        {
+          "title": "Offline on-premise option",
+          "desc": "Deploy the system in your organization’s environment and verify licenses offline. Cloud connections and external services still need internet access; offline transaction sync is not currently enabled."
+        },
+        {
+          "title": "Built-in MCP Server",
+          "desc": "Micro-Business-Admin includes an MCP Server for MCP clients. Available tools are permission-controlled and use the existing administrator session and authorization checks."
+        }
+      ]
+    }
   },
   "businessFlow": {
     "kicker": "From daily work to business overview",
@@ -390,120 +407,160 @@
       },
       {
         "title": "Choose how to continue",
-        "desc": "Select an annual subscription or contact our team about perpetual licensing and optional modules."
+        "desc": "Choose a monthly or annual software subscription. Hardware is not included."
       }
     ]
   },
   "pricing": {
-    "kicker": "Pricing Plans",
-    "title": "Simple, transparent pricing for every business",
-    "subtitle": "Choose the plan that fits your business model. All plans include a 14-day free trial.",
+    "kicker": "Pricing plans",
+    "title": "Choose the systems your business needs",
+    "subtitle": "Recommended launch pricing for each software system and the full bundle. Pay monthly or annually (10 months for 12 months of access).",
     "billingToggle": {
-      "monthly": "Billed Monthly",
-      "yearly": "Billed Annually",
-      "saveBadge": "Save 17%"
+      "monthly": "Monthly",
+      "yearly": "Annual",
+      "saveBadge": "2 months free"
     },
     "tiers": [
       {
-        "id": "starter",
-        "name": "Starter",
-        "tagline": "For single-store businesses",
-        "description": "Perfect for independent shops and small service providers. One specialized suite tailored to your business type.",
-        "priceMonthly": 350,
-        "priceYearly": 3500,
-        "pricePerpetual": 9900,
-        "currencySymbol": "฿",
-        "features": [
-          "Complete single-suite module",
-          "Up to 10 staff accounts",
-          "Daily/Monthly sales reports",
-          "Google Drive auto-backup",
-          "Priority email support",
-          "Free updates & bug fixes"
-        ],
-        "ctaText": "Start Free Trial",
-        "ctaLink": "https://micro-business-suite.vercel.app/register",
-        "highlighted": false
-      },
-      {
-        "id": "professional",
-        "name": "Professional",
-        "tagline": "Complete accounting system",
-        "description": "Accounting and documents with AI tools. Perfect for freelancers, consultants, and accounting-focused businesses.",
-        "priceMonthly": 500,
+        "id": "core",
+        "name": "Core",
+        "tagline": "Accounting & business management",
+        "description": "Central accounting and business documents",
+        "priceMonthly": 490,
         "priceYearly": 4900,
-        "pricePerpetual": 14900,
         "currencySymbol": "฿",
         "features": [
-          "Core accounting system",
-          "AI Auditor + AI Chat",
-          "Quotations, invoices, receipts",
-          "Multi-GL journal entries",
-          "VAT/WHT tax reports",
-          "RD-API ready for tax filing",
-          "Google Workspace integration",
-          "Priority support"
+          "Central accounting and business documents",
+          "Manage business entries and reports",
+          "Company data and access controls"
         ],
-        "ctaText": "Start Free Trial",
+        "ctaText": "Create an account",
         "ctaLink": "https://micro-business-suite.vercel.app/register",
         "highlighted": false
       },
       {
-        "id": "complete",
-        "name": "Complete Bundle",
-        "tagline": "⭐ Best Value - Full business system",
-        "description": "Core accounting + one specialized suite. Connect store operations to accounting automatically. Perfect for growing businesses.",
-        "priceMonthly": 750,
-        "priceYearly": 7500,
-        "pricePerpetual": 19900,
+        "id": "retail",
+        "name": "Retail",
+        "tagline": "Retail store",
+        "description": "Manage products and point-of-sale operations",
+        "priceMonthly": 390,
+        "priceYearly": 3900,
         "currencySymbol": "฿",
         "features": [
-          "⭐ Everything in Professional",
-          "Plus one specialized suite (F&B, Retail, Hotel, Rental, Service, Pharmacy)",
-          "Automatic sales sync to accounting",
-          "AI daily profit summary",
-          "Multi-suite discount (-20% per additional suite)",
-          "Premium priority support",
-          "Quarterly strategy reviews"
+          "Manage products and inventory",
+          "Record point-of-sale transactions",
+          "Review sales information"
         ],
-        "ctaText": "Start Free Trial",
-        "ctaLink": "https://micro-business-suite.vercel.app/register",
+        "ctaText": "Create an account",
+        "ctaLink": "https://micro-business-retail.vercel.app/register",
+        "highlighted": false
+      },
+      {
+        "id": "rental",
+        "name": "Rental",
+        "tagline": "Rental business",
+        "description": "Track rental assets and agreements",
+        "priceMonthly": 290,
+        "priceYearly": 2900,
+        "currencySymbol": "฿",
+        "features": [
+          "Manage rental assets",
+          "Track tenants and agreements",
+          "Track rental status"
+        ],
+        "ctaText": "Create an account",
+        "ctaLink": "https://micro-business-rental.vercel.app/register",
+        "highlighted": false
+      },
+      {
+        "id": "pharmacy",
+        "name": "Pharmacy",
+        "tagline": "Pharmacy",
+        "description": "Manage pharmacy products and inventory",
+        "priceMonthly": 390,
+        "priceYearly": 3900,
+        "currencySymbol": "฿",
+        "features": [
+          "Manage pharmacy products and inventory",
+          "Track batches and expiration dates",
+          "Review products and stock"
+        ],
+        "ctaText": "Create an account",
+        "ctaLink": "https://micro-business-pharmacy.vercel.app/register",
+        "highlighted": false
+      },
+      {
+        "id": "hotel",
+        "name": "Hotel",
+        "tagline": "Hotel & lodging",
+        "description": "Manage core lodging operations",
+        "priceMonthly": 690,
+        "priceYearly": 6900,
+        "currencySymbol": "฿",
+        "features": [
+          "Manage rooms and guest information",
+          "Manage reservations",
+          "Track room status"
+        ],
+        "ctaText": "Create an account",
+        "ctaLink": "https://micro-business-hotel.vercel.app/register",
+        "highlighted": false
+      },
+      {
+        "id": "fnb",
+        "name": "F&B",
+        "tagline": "Food & beverage",
+        "description": "Manage restaurant operations",
+        "priceMonthly": 490,
+        "priceYearly": 4900,
+        "currencySymbol": "฿",
+        "features": [
+          "Manage tables and orders",
+          "Record sales and payments",
+          "Manage menus"
+        ],
+        "ctaText": "Create an account",
+        "ctaLink": "https://micro-business-fnb.vercel.app/register",
+        "highlighted": false
+      },
+      {
+        "id": "service",
+        "name": "Service",
+        "tagline": "Service business",
+        "description": "Manage services, appointments and agreements",
+        "priceMonthly": 290,
+        "priceYearly": 2900,
+        "currencySymbol": "฿",
+        "features": [
+          "Manage service catalog",
+          "Track appointments and work",
+          "Track service agreements"
+        ],
+        "ctaText": "Create an account",
+        "ctaLink": "https://micro-business-service.vercel.app/register",
+        "highlighted": false
+      },
+      {
+        "id": "bundle",
+        "name": "Full 7-system bundle",
+        "tagline": "Core + 6 business systems",
+        "description": "The complete MBSuite software suite at a bundled rate",
+        "priceMonthly": 2390,
+        "priceYearly": 23900,
+        "currencySymbol": "฿",
+        "features": [
+          "MBSuite Core",
+          "Retail, Rental, Pharmacy, Hotel, F&B and Service",
+          "Bundled pricing for all seven software systems"
+        ],
+        "ctaText": "Ask about the full bundle",
+        "ctaLink": "https://lin.ee/pg0Cn6v",
         "highlighted": true,
-        "badge": "Most Popular"
+        "badge": "คุ้มค่าสำหรับใช้ครบชุด"
       }
     ],
-    "perpetualCallout": {
-      "title": "💡 Own Your System - Perpetual License",
-      "subtitle": "Stop monthly payments. Own the software forever.",
-      "comparison": [
-        {
-          "label": "3-Year Cost",
-          "cloud": "27,000 THB",
-          "perpetual": "19,900 THB"
-        },
-        {
-          "label": "After 3 Years",
-          "cloud": "Keep paying forever",
-          "perpetual": "Use forever for free"
-        },
-        {
-          "label": "Data Location",
-          "cloud": "Provider's server",
-          "perpetual": "Your own server"
-        },
-        {
-          "label": "Best For",
-          "cloud": "Short-term use",
-          "perpetual": "Long-term security"
-        }
-      ],
-      "cta": "Ask about Perpetual License",
-      "ctaLink": "https://docs.google.com/forms/d/e/1FAIpQLScINJ7ZxkrgNqsXSsQ4mMOTNs0Q6uk46QBLuUcAJKWmx3_GjA/viewform"
-    },
     "notes": {
-      "trialNote": "No credit card required. Full access to all features.",
-      "supportNote": "All plans include community support. Professional & Complete include priority support.",
-      "customNote": "Need something different? Contact our team to discuss custom solutions."
+      "supportNote": "These are recommended launch prices. Confirm pricing and activation with our team before payment. Hardware and 7% VAT are excluded. A subscription does not transfer intellectual property ownership."
     }
   },
   "infoContent": {
@@ -570,8 +627,8 @@
         "a": "AI Chat can help answer questions, and AI Audit can flag entries for review. Treat the results as supporting information, not professional advice or confirmation that accounting records are correct."
       },
       {
-        "q": "Do I need an annual subscription?",
-        "a": "No. In addition to an annual subscription, perpetual licensing is available. Contact our team for details."
+        "q": "Are hardware costs included?",
+        "a": "No. Listed prices cover software only and exclude POS devices, computers, barcode scanners, printers and 7% VAT. Self-hosted licensing or an intellectual property transfer requires a separate agreement from the subscription."
       },
       {
         "q": "Can I install the system myself?",

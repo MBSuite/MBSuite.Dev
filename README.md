@@ -116,9 +116,8 @@ Landing page ใช้ **Neon Cyber aesthetic** (Solana-style):
 - Glassmorphism: backdrop-filter blur effects
 - Responsive: Mobile-first design
 
-## Pricing Tiers
+## Pricing overview
 
-ระบบราคา 3 ชั้น:
-1. **Professional** - ฿5,750/ปี (Core + Features)
-2. **Complete Bundle** - ฿7,500/ปี (Core + 1 Suite)
-3. **Perpetual** - One-time purchase (Contact form)
+MBSuite.Dev presents recommended launch subscription prices for seven software systems: Core ฿490/month, Retail ฿390/month, Rental ฿290/month, Pharmacy ฿390/month, Hotel ฿690/month, F&B ฿490/month, and Service ฿290/month. The full seven-system bundle is ฿2,390/month. Annual billing is priced at 10 monthly payments for 12 months of service.
+
+Prices exclude hardware and 7% VAT. These are recommended website prices; product checkout and billing configurations have not all been aligned. Confirm activation and billing with the team before payment. Subscription fees do not transfer intellectual property ownership. See [PLAN/price.md](PLAN/price.md) for the detailed schedule and implementation status.
