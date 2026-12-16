@@ -1,0 +1,86 @@
+/* DocumentsHome styles */
+
+.documents-home {
+  position: relative;
+}
+
+.documents-heading {
+  margin-bottom: 32px;
+}
+
+.documents-card-grid {
+  display: grid;
+  /* auto-fit + min() keeps cards from overflowing below the min width */
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+}
+
+.documents-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--border-medium);
+  border-radius: 16px;
+  background: rgba(var(--text-primary-rgb), 0.03);
+  backdrop-filter: blur(10px);
+  transition: border-color 160ms ease, transform 160ms ease;
+  /* Adapt internals to the card's own width, not the viewport */
+  container-type: inline-size;
+}
+
+.documents-card:hover {
+  border-color: var(--neon-cyan);
+  transform: translateY(-2px);
+}
+
+.documents-card-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(var(--neon-cyan-rgb), 0.35);
+  background: rgba(var(--neon-cyan-rgb), 0.12);
+  color: var(--neon-cyan);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.documents-card-mark-2 {
+  border-color: rgba(var(--neon-purple-rgb), 0.35);
+  background: rgba(var(--neon-purple-rgb), 0.12);
+  color: var(--neon-purple);
+}
+
+.documents-card-label {
+  margin: 4px 0 0;
+  color: var(--text-tertiary);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.documents-card h2 {
+  margin: 0;
+  font-size: clamp(1.15rem, 1rem + 0.6cqi, 1.45rem);
+  line-height: 1.35;
+}
+
+.documents-card-description {
+  margin: 0 0 8px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.documents-card .article-read-link {
+  margin-top: auto;
+}
+
+@container (inline-size > 420px) {
+  .documents-card {
+    gap: 12px;
+  }
+}
