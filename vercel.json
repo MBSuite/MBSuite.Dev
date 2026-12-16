@@ -1,20 +1,8 @@
 {
   "rewrites": [
-    {
-      "source": "/documents/:path*",
-      "destination": "/"
-    },
-    {
-      "source": "/guide/:path*",
-      "destination": "/"
-    },
-    {
-      "source": "/brochure/:path*",
-      "destination": "/"
-    },
-    {
-      "source": "/articles/:path*",
-      "destination": "/"
-    }
+    { "source": "/documents/:path*", "destination": "/index.html" },
+    { "source": "/guide/:path*", "destination": "/index.html" },
+    { "source": "/brochure/:path*", "destination": "/index.html" },
+    { "source": "/articles/:path*", "destination": "/index.html" }
   ]
 }
