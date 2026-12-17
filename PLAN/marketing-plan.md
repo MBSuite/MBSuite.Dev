@@ -30,7 +30,7 @@
 | **Referral Program** | “Invite a friend, get 1 month free” – track via unique referral codes. | 5,000 (discount budget) | 50 new trials via referrals / month. |
 
 ## 4. Conversion Funnel
-1. **Awareness** – Blog / Social / Ads → Landing page (hero with CTA “ลองฟรี 14 วัน”).
+1. **Awareness** – Blog / Social / Ads → Landing page (hero with CTA “ลองฟรี 30 วัน”).
 2. **Interest** – Landing page → Short demo video → ROI calculator (embedded widget). Capture email before calculator.
 3. **Consideration** – Email drip + case studies + live demo booking (Calendly integration).
 4. **Decision** – Pricing comparison table (Monthly / Yearly / Perpetual) → Clear CTA “สมัครเดี๋ยวนี้” (Subscribe) or “ซื้อโดยตรง”.
