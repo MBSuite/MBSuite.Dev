@@ -259,7 +259,7 @@
       "noteText": "Tax reports provide information for review and preparation. Check source documents and current requirements before filing. External services require configuration, and branch stock is not synchronized in real time.",
       "ctaKicker": "Start with a trial account",
       "ctaTitle": "Explore MBSuite with your business information",
-      "ctaText": "Try the system for 14 days with one user, then contact the team to ask about continued access.",
+      "ctaText": "Try the system for 30 days with one user, then contact the team to ask about continued access.",
       "ctaButton": "Create a trial account"
     }
   },
@@ -275,9 +275,9 @@
     "highlightsLabel": "MBSuite highlights",
     "dashboardAlt": "MBSuite dashboard preview",
     "dashboardNote": "A view of the information recorded in the system",
-    "ctaPrimary": "Start your 14-day free trial",
+    "ctaPrimary": "Start your 30-day free trial",
     "ctaSecondary": "View plans",
-    "trialNote": "14-day trial · 1 user · Register and create a company"
+    "trialNote": "30-day trial · 1 user · Register and create a company"
   },
   "benefits": {
     "kicker": "MBSuite at a glance",
@@ -399,7 +399,7 @@
     "steps": [
       {
         "title": "Create a trial account",
-        "desc": "Register for a 14-day trial for one user and create your company."
+        "desc": "Register for a 30-day trial for one user and create your company."
       },
       {
         "title": "Set up your company",
@@ -651,7 +651,7 @@
   "cta": {
     "title": "Bring your business accounting into clearer view",
     "subtitle": "Create a company, record documents and business entries, then choose the modules that fit your team's workflow.",
-    "button": "Start your 14-day free trial"
+    "button": "Start your 30-day free trial"
   },
   "articles": {
     "kicker": "MBSuite articles",
