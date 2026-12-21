@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-const CONTACT_EMAIL = '[อีเมลติดต่อ]'
+const CONTACT_EMAIL = "grids@microtronic.biz"
 const COMPANY = '[ชื่อนิติบุคคล]'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
