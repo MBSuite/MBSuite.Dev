@@ -4,6 +4,7 @@ import './App.css'
 import './components/ContentPages.css'
 import Header from './components/Header'
 import HeroCyber from './components/HeroCyber'
+import BusinessSelector from './components/BusinessSelector'
 import BenefitsShowcase from './components/BenefitsShowcase'
 import CapabilityShowcase from './components/CapabilityShowcase'
 import PluginsModules from './components/PluginsModules'
@@ -70,6 +71,7 @@ function App() {
         ) : pathname === '/' ? (
           <>
             <HeroCyber />
+            <BusinessSelector />
             <BenefitsShowcase />
             <CapabilityShowcase />
             <PluginsModules />

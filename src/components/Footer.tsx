@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import logo from '/logo.png'
 import './Footer.css'
+import { LINE_OA_URL } from '../config'
 
 export default function Footer() {
   const { t } = useTranslation()
@@ -44,8 +45,8 @@ export default function Footer() {
           <a href="https://www.facebook.com/MicrotronicTH" target="_blank" rel="noopener noreferrer" className="social-link" title="Facebook">
             <span aria-hidden="true">f</span> Facebook
           </a>
-          <a href="https://lin.ee/pg0Cn6v" className="social-link qr-link" title="Scan QR Code">
-            <img src="/2dbarcodes_GW/S_gainfriends_2dbarcodes_GW.png" alt="QR Code" className="qr-code-thumb" />
+          <a href={LINE_OA_URL} className="social-link qr-link" title="LINE OA" target="_blank" rel="noopener noreferrer">
+            <img src="/2dbarcodes_GW/S_gainfriends_2dbarcodes_GW.png" alt="QR Code LINE OA" className="qr-code-thumb" />
           </a>
         </div>
 

@@ -32,7 +32,7 @@ export default function Header() {
           ))}
         </nav>
         <div className="header-actions">
-          <a className="header-cta" href={isHome ? '#pricing' : '/#pricing'}>{t('common.getStarted')}</a>
+          <a className="header-cta" href={isHome ? '#choose-app' : '/#choose-app'}>{t('common.getStarted')}</a>
           <LangToggle />
           <button
             className="mobile-menu-button"

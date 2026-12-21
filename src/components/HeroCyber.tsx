@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import './HeroCyber.css'
+import { LINE_OA_URL, track } from '../config'
 
 export default function HeroCyber() {
   const { t } = useTranslation()
@@ -12,12 +13,13 @@ export default function HeroCyber() {
         <span className="hero-cyber-vignette" />
       </div>
       <div className="hero-cyber-content">
+        <p style={{ color: 'var(--neon-cyan)', fontWeight: 700, marginBottom: '.75rem', letterSpacing: '.04em' }}>สำหรับ SME ไทย · ทดลองใช้ฟรี 30 วัน</p>
         <h1 className="hero-cyber-title">{t('hero.title')}</h1>
         <span className="hero-cyber-rule" aria-hidden="true" />
         <p className="hero-cyber-subtitle">{t('hero.subtitle')}</p>
         <div className="hero-cyber-cta">
-          <a href="#pricing" className="btn-neon btn-neon-fill">{t('common.getStarted')}</a>
-          <a href="#capabilities" className="btn-neon">Learn More</a>
+          <a href="#choose-app" className="btn-neon btn-neon-fill" onClick={() => track('cta_choose_app')}>เลือกแอปตามธุรกิจ</a>
+          <a href={LINE_OA_URL} className="btn-neon" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_line', { location: 'hero' })}>คุยใน LINE</a>
         </div>
       </div>
     </section>
