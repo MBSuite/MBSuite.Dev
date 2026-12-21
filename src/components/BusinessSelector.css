@@ -1,0 +1,61 @@
+.business-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 0.9rem;
+}
+
+.business-selector-card {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  min-height: 44px;
+  padding: 1.25rem;
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.business-selector-card:hover {
+  border-color: var(--border-medium-cyan);
+  background: rgba(0, 240, 255, 0.04);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  transform: translateY(-3px);
+}
+
+.business-selector-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.business-selector-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.business-selector-sub {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.business-selector-cta {
+  margin-top: 0.35rem;
+  color: var(--neon-cyan);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .business-selector-card {
+    transition: none;
+  }
+
+  .business-selector-card:hover {
+    transform: none;
+  }
+}
