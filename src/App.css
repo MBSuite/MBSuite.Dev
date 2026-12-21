@@ -477,10 +477,10 @@ body {
   }
 }
 
-/* Small phones: the menu already contains the pricing link, so drop the CTA to keep the header row inside the screen */
+/* Small phones: keep CTA visible (sales) but compact */
 @media (max-width: 480px) {
   .header-inner {
-    gap: 12px;
+    gap: 10px;
   }
 
   .header-actions {
@@ -488,6 +488,8 @@ body {
   }
 
   .header-cta {
-    display: none;
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 0.8rem;
   }
 }

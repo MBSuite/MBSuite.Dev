@@ -23,6 +23,7 @@ import Marketplace from './components/Marketplace'
 import UserGuide from './components/UserGuide'
 import Brochure from './components/Brochure'
 import Footer from './components/Footer'
+import FloatingLineCta from './components/FloatingLineCta'
 import { HelpPage, NotFoundPage, PrivacyPage, TermsPage } from './components/InfoPages'
 import { getArticleBySlug } from './data/articles'
 import { getCustomerDocBySlug } from './data/customerDocs'
@@ -88,6 +89,7 @@ function App() {
         )}
       </main>
       <Footer />
+      <FloatingLineCta />
     </div>
   )
 }

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import './FAQ.css'
+import { LINE_OA_URL, track } from '../config'
 
 export default function FAQ() {
   const { t } = useTranslation()
@@ -21,6 +22,12 @@ export default function FAQ() {
             </details>
           ))}
         </div>
+        <p style={{ marginTop: '1.5rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
+          ยังมีคำถาม?{' '}
+          <a href={LINE_OA_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('cta_line', { location: 'faq' })} style={{ color: 'var(--neon-cyan)', fontWeight: 700 }}>
+            คุยกับทีมใน LINE
+          </a>
+        </p>
       </div>
     </section>
   )

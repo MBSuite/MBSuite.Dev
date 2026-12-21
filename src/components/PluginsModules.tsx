@@ -1,7 +1,18 @@
 import { useTranslation } from 'react-i18next'
 import './PluginsModules.css'
+import { track } from '../config'
 
 type Suite = { name: string; desc: string; status: string; logo?: string }
+
+const productGuideByName: Record<string, string> = {
+  'MBSuite Core': '/documents/products/micro-business-suite',
+  'Service Suite': '/documents/products/micro-business-service',
+  'Retail Suite': '/documents/products/micro-business-retail',
+  'F&B Suite': '/documents/products/micro-business-fnb',
+  'Hotel Suite': '/documents/products/micro-business-hotel',
+  'Rental Suite': '/documents/products/micro-business-rental',
+  'Pharmacy Suite': '/documents/products/micro-business-pharmacy',
+}
 
 export default function PluginsModules() {
   const { t } = useTranslation()
@@ -32,6 +43,7 @@ export default function PluginsModules() {
             const url = urlMatch ? urlMatch[0] : undefined
             const statusLabel = suite.status.replace(urlMatch ? urlMatch[0] : '', '').replace(/\s*-\s*$/, '').trim()
             const logoUrl = moduleLogos[suite.name]
+            const guideHref = productGuideByName[suite.name]
 
             return (
               <article key={suite.name} className="suite-showcase-card">
@@ -45,11 +57,18 @@ export default function PluginsModules() {
                   <span className="suite-badge">{statusLabel}</span>
                 </div>
                 <p className="suite-desc">{suite.desc}</p>
-                {url && (
-                  <a href={url} className="suite-cta" target="_blank" rel="noopener noreferrer">
-                    {t('common.getStarted')} <span aria-hidden="true">→</span>
-                  </a>
-                )}
+                <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginTop: 'auto' }}>
+                  {guideHref && (
+                    <a href={guideHref} className="suite-cta" onClick={() => track('view_product_guide', { product: suite.name })}>
+                      ดูรายละเอียด <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                  {url && (
+                    <a href={url} className="suite-cta" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_register', { location: 'suite_card', product: suite.name })}>
+                      {t('common.getStarted')} <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </div>
               </article>
             )
           })}

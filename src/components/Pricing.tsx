@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import './Pricing.css'
+import { LINE_OA_URL, track } from '../config'
 
 export default function Pricing() {
   const { t, i18n } = useTranslation()
@@ -111,7 +112,7 @@ export default function Pricing() {
                   ))}
                 </ul>
 
-                <a href={tier.ctaLink} className="btn-neon btn-neon-fill">
+                <a href={tier.ctaLink} className="btn-neon btn-neon-fill" onClick={() => track('cta_register', { location: 'pricing', plan: tier.name })}>
                   {tier.ctaText}
                   <span aria-hidden="true">→</span>
                 </a>
@@ -121,6 +122,12 @@ export default function Pricing() {
         </div>
 
         <p className="pricing-note">{pricing.notes.supportNote}</p>
+        <p className="pricing-note" style={{ marginTop: '0.75rem' }}>
+          ยังไม่แน่ใจว่าแพ็กเกจไหนเหมาะ?{' '}
+          <a href={LINE_OA_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('cta_line', { location: 'pricing' })} style={{ color: 'var(--neon-cyan)', fontWeight: 700 }}>
+            คุยกับทีมใน LINE
+          </a>
+        </p>
       </div>
     </section>
   )
