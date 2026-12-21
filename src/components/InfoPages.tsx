@@ -17,7 +17,7 @@ function LegalShell({ title, updated, children }: { title: string; updated: stri
     <div className="content-wrap" style={{ padding: '2rem 0 4rem', maxWidth: '52rem' }}>
       <a className="article-back-link" href="/">← กลับหน้าแรก</a>
       <h1 style={{ fontSize: '1.8rem', fontWeight: 800, margin: '1rem 0 .25rem' }}>{title}</h1>
-      <p style={{ color: '#6b7280', fontSize: '.85rem', marginBottom: '1.5rem' }}>ปรับปรุงล่าสุด: {updated}</p>
+      <p style={{ color: '#9ca3af', fontSize: '.85rem', marginBottom: '1.5rem' }}>ปรับปรุงล่าสุด: {updated}</p>
       {children}
     </div>
   )

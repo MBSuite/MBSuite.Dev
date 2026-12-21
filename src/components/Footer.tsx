@@ -20,13 +20,13 @@ export default function Footer() {
         {/* Links Section */}
         <div className="footer-links">
           <div className="footer-link-group">
-            <h3>Product</h3>
+            <h2>Product</h2>
             <a href="/#capabilities">Features</a>
             <a href="/#pricing">Pricing</a>
             <a href="/#howitworks">How It Works</a>
           </div>
           <div className="footer-link-group">
-            <h3>Resources</h3>
+            <h2>Resources</h2>
             <a href="/documents">Documentation</a>
             <a href="/guide">User Guide</a>
             <a href="/marketplace">Marketplace</a>

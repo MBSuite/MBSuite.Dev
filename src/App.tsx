@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import './App.css'
+import './components/ContentPages.css'
 import Header from './components/Header'
 import HeroCyber from './components/HeroCyber'
 import BenefitsShowcase from './components/BenefitsShowcase'

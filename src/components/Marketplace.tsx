@@ -21,7 +21,7 @@ export default function Marketplace() {
         <div className="marketplace-categories">
           {categories.map((c) => (
             <article key={c.name} className="marketplace-category-card">
-              <h3>{c.name}</h3>
+              <h2>{c.name}</h2>
               <p>{c.desc}</p>
             </article>
           ))}
@@ -31,7 +31,7 @@ export default function Marketplace() {
           {items.map((item) => (
             <article key={item.id} className="marketplace-card">
               <div className="marketplace-card-head">
-                <h3>{item.name}</h3>
+                <h2>{item.name}</h2>
                 <span className={`marketplace-badge marketplace-badge-${item.type === 'Core' ? 'core' : 'addon'}`}>
                   {item.type}
                 </span>

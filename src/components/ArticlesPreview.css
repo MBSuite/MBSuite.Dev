@@ -148,20 +148,20 @@
   color: var(--text-secondary);
 }
 
-.article-card h3 {
+.article-card :is(h2, h3) {
   margin: 0 0 12px;
   font-size: 1.1rem;
   font-weight: 700;
   line-height: 1.4;
 }
 
-.article-card h3 a {
+.article-card :is(h2, h3) a {
   color: var(--neon-cyan);
   text-decoration: none;
   transition: color 200ms ease;
 }
 
-.article-card h3 a:hover {
+.article-card :is(h2, h3) a:hover {
   color: var(--neon-purple);
 }
 
