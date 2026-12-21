@@ -102,10 +102,8 @@ export function HelpPage() {
   return (
     <LegalShell title="ช่วยเหลือและสนับสนุน" updated="21 ธันวาคม 2569">
       <Section title="ช่องทางติดต่อ">
-        <p>อีเมล: {CONTACT_EMAIL}</p>
-        <p>
-          Discord / Facebook / LINE ผ่านลิงก์ที่ส่วนท้ายของหน้าเว็บ
-        </p>
+        <p>หรือส่งอีเมลโดยตรง: {CONTACT_EMAIL}</p>
+        <p>ช่องทางหลัก (ฟอร์มติดต่อในแอป) กำลังเปิดใช้งาน — Discord / Facebook ผ่านลิงก์ที่ส่วนท้ายของหน้าเว็บ</p>
       </Section>
       <Section title="คำถามที่พบบ่อย">
         <p><strong>ร้านใช้งานได้โดยไม่เชื่อม Core ไหม?</strong> ได้ ร้าน standalone ใช้งานได้ปกติ การเชื่อม Core เป็นทางเลือกสำหรับร้านในเครือ</p>
