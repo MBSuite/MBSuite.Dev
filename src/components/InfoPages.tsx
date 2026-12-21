@@ -12,12 +12,12 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   )
 }
 
-function LegalShell({ title, updated, children }: { title: string; updated: string; children: React.ReactNode }) {
+function LegalShell({ title, updated, children }: { title: string; updated?: string; children: React.ReactNode }) {
   return (
     <div className="content-wrap" style={{ padding: '2rem 0 4rem', maxWidth: '52rem' }}>
       <a className="article-back-link" href="/">← กลับหน้าแรก</a>
       <h1 style={{ fontSize: '1.8rem', fontWeight: 800, margin: '1rem 0 .25rem' }}>{title}</h1>
-      <p style={{ color: '#9ca3af', fontSize: '.85rem', marginBottom: '1.5rem' }}>ปรับปรุงล่าสุด: {updated}</p>
+      {updated ? <p style={{ color: '#9ca3af', fontSize: '.85rem', marginBottom: '1.5rem' }}>ปรับปรุงล่าสุด: {updated}</p> : null}
       {children}
     </div>
   )
@@ -122,7 +122,7 @@ export function HelpPage() {
 
 export function NotFoundPage() {
   return (
-    <LegalShell title="ไม่พบหน้านี้" updated="21 ธันวาคม 2569">
+    <LegalShell title="ไม่พบหน้านี้">
       <p>ลิงก์อาจเปลี่ยนหรือพิมพ์ที่อยู่ผิด</p>
       <p style={{ marginTop: '1rem' }}>
         <a className="button-primary" href="/">กลับหน้าแรก</a>
