@@ -34,7 +34,7 @@ export default function Brochure() {
             <span>MBSuite</span>
           </div>
           <div className="brochure-cover-copy">
-            <p className="brochure-eyebrow">{t('documents.brochure.eyebrow')}</p>
+            <p className="brochure-eyebrow">{t('documents.brochure.kicker')}</p>
             <h1>{t('documents.brochure.title')}</h1>
             <p className="brochure-lead">{t('documents.brochure.subtitle')}</p>
           </div>

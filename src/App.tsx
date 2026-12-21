@@ -21,6 +21,7 @@ import Marketplace from './components/Marketplace'
 import UserGuide from './components/UserGuide'
 import Brochure from './components/Brochure'
 import Footer from './components/Footer'
+import { HelpPage, NotFoundPage, PrivacyPage, TermsPage } from './components/InfoPages'
 import { getArticleBySlug } from './data/articles'
 import { getCustomerDocBySlug } from './data/customerDocs'
 
@@ -52,14 +53,20 @@ function App() {
         ) : pathname === '/documents/products' ? (
           <CustomerDocsHome />
         ) : pathname.startsWith('/documents/products/') ? (
-          productDoc ? <CustomerDocPage doc={productDoc} /> : <DocumentsHome />
+          productDoc ? <CustomerDocPage doc={productDoc} /> : <NotFoundPage />
+        ) : pathname === '/terms' ? (
+          <TermsPage />
+        ) : pathname === '/privacy' ? (
+          <PrivacyPage />
+        ) : pathname === '/help' ? (
+          <HelpPage />
         ) : pathname === '/guide' ? (
           <UserGuide />
         ) : pathname === '/brochure' ? (
           <Brochure />
         ) : isArticleRoute ? (
           <ArticlesPage article={article} notFound={Boolean(articleSlug) && !article} />
-        ) : (
+        ) : pathname === '/' ? (
           <>
             <HeroCyber />
             <BenefitsShowcase />
@@ -73,6 +80,8 @@ function App() {
             <FAQ />
             <CTA />
           </>
+        ) : (
+          <NotFoundPage />
         )}
       </main>
       <Footer />

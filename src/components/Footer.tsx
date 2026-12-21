@@ -30,6 +30,9 @@ export default function Footer() {
             <a href="/documents">Documentation</a>
             <a href="/guide">User Guide</a>
             <a href="/marketplace">Marketplace</a>
+            <a href="/help">Help & Support</a>
+            <a href="/terms">Terms</a>
+            <a href="/privacy">Privacy</a>
           </div>
         </div>
 
