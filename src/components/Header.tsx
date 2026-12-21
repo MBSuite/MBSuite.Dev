@@ -14,6 +14,9 @@ export default function Header() {
     { href: '/articles', label: t('nav.articles') },
     { href: '/documents', label: t('nav.documents') },
     { href: isHome ? '#faq' : '/#faq', label: t('nav.faq') },
+    { href: '/help', label: t('nav.help') },
+    { href: '/terms', label: t('nav.terms') },
+    { href: '/privacy', label: t('nav.privacy') },
   ]
 
   return (

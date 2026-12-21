@@ -22,7 +22,10 @@
     "mobileNavigation": "Mobile navigation",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
-    "marketplace": "Marketplace"
+    "marketplace": "Marketplace",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "help": "Help"
   },
   "documents": {
     "breadcrumbs": "Breadcrumb",

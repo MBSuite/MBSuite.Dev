@@ -22,7 +22,10 @@
     "mobileNavigation": "เมนูนำทาง",
     "openMenu": "เปิดเมนูนำทาง",
     "closeMenu": "ปิดเมนูนำทาง",
-    "marketplace": "Marketplace"
+    "marketplace": "Marketplace",
+    "terms": "ข้อกำหนด",
+    "privacy": "ความเป็นส่วนตัว",
+    "help": "ช่วยเหลือ"
   },
   "documents": {
     "breadcrumbs": "เส้นทางนำทาง",
