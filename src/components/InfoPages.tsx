@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
 const CONTACT_EMAIL = "grids@microtronic.biz"
-const COMPANY = '[ชื่อนิติบุคคล]'
+const COMPANY = 'บริษัท ไมโครทรอนิก (ไทยแลนด์) จำกัด (MICROTRONIC (THAILAND) CO., LTD.)'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -64,7 +64,7 @@ export function PrivacyPage() {
   return (
     <LegalShell title="นโยบายความเป็นส่วนตัว" updated="21 ธันวาคม 2569">
       <Section title="1. ผู้ควบคุมข้อมูล">
-        <p>{COMPANY} · [ที่อยู่] · {CONTACT_EMAIL}</p>
+        <p>{COMPANY} · 136/34 ถนนประดิพัทธ์ แขวงพญาไท เขตพญาไท กรุงเทพมหานคร 10400 · {CONTACT_EMAIL}</p>
       </Section>
       <Section title="2. ข้อมูลที่เก็บ">
         <p>ข้อมูลบัญชี (ชื่อ อีเมล รหัสผ่าน hash บทบาท), ข้อมูลธุรกิจของร้าน, ข้อมูลที่ร้านบันทึกให้ลูกค้า/ผู้เช่า/พนักงาน, log การใช้งาน, และคีย์เชื่อมต่อ Core (เข้ารหัส)</p>
