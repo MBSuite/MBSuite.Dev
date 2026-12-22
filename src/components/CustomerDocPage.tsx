@@ -42,9 +42,13 @@ export default function CustomerDocPage({ doc }: Props) {
           <h1>{doc.name}</h1>
           <p className="cdoc-hero-tagline">{doc.tagline}</p>
           <p className="cdoc-hero-overview">{doc.overview}</p>
+          <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, marginTop: '0.75rem' }}>
+            <strong style={{ color: 'var(--text-primary)' }}>เหมาะกับปัญหาของใคร:</strong>{' '}
+            {doc.audience.join(' · ')}
+          </p>
           <div className="cdoc-actions">
             <a className="cdoc-button-primary" href={`${doc.url}register`} target="_blank" rel="noopener noreferrer">
-              สมัครทดลองใช้งาน <span aria-hidden="true">↗</span>
+              ลองใช้ดูว่าตรงไหม (ฟรี 30 วัน) <span aria-hidden="true">↗</span>
             </a>
             <a className="cdoc-button-secondary" href={`${doc.url}login`} target="_blank" rel="noopener noreferrer">
               เข้าสู่ระบบ <span aria-hidden="true">↗</span>

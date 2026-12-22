@@ -11,20 +11,20 @@ export default function HeroCyber() {
       </div>
       <div className="hero-cyber-content">
         <p style={{ color: 'var(--neon-cyan)', fontWeight: 700, marginBottom: '.75rem', letterSpacing: '.04em' }}>
-          สำหรับ SME ไทย · 8 แอปตรงธุรกิจ · ทดลองใช้ฟรี 30 วัน
+          สำหรับเจ้าของธุรกิจ SME ไทย
         </p>
-        <h1 className="hero-cyber-title">เลือกระบบให้ตรงธุรกิจคุณ เลือกเลย ไม่ต้องเดา</h1>
+        <h1 className="hero-cyber-title">ปิดวันยังรวมยอดไม่เสร็จ? คีย์ข้อมูลซ้ำอยู่ทุกเดือน?</h1>
         <span className="hero-cyber-rule" aria-hidden="true" />
         <p className="hero-cyber-subtitle">
-          ร้านอาหาร ร้านยา โรงแรม ร้านค้า งานบริการ ธุรกิจเช่า หรือบัญชี/ภาษี — มีแอปพร้อมใช้ตรงงานคุณ
-          พร้อมเชื่อมบัญชีในระบบเดียว
+          ปัญหาของร้านแต่ละแบบไม่เหมือนกัน เรามีแอปที่ออกแบบมาแก้ตรงจุดนั้น ๆ
+          บอกเราว่าตอนนี้ติดอะไร แล้วดูว่าแก้ได้ยังไงก่อนตัดสินใจ
         </p>
         <div className="hero-cyber-cta">
           <a href="#choose-app" className="btn-neon btn-neon-fill" onClick={() => track('cta_choose_app')}>
-            เลือกแอปของคุณ →
+            ดูว่าปัญหาของคุณตรงกับแอปไหน
           </a>
           <a href={LINE_OA_URL} className="btn-neon" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_line', { location: 'hero' })}>
-            ให้ทีมช่วยเลือก (LINE)
+            เล่าปัญหาให้เราฟัง
           </a>
         </div>
       </div>

@@ -1,16 +1,49 @@
 import { LINE_OA_URL, track } from '../config'
 import './BusinessSelector.css'
 
-const REGISTER_URL = 'https://micro-business-suite.vercel.app/register'
-
 const items = [
-  { icon: '🍽️', label: 'ร้านอาหาร / คาเฟ่', sub: 'ระบบ POS ร้านอาหารและคาเฟ่', href: '/documents/products/micro-business-fnb' },
-  { icon: '🛒', label: 'ร้านค้าปลีก / POS', sub: 'ระบบขายหน้าร้านและสต็อก', href: '/documents/products/micro-business-retail' },
-  { icon: '💊', label: 'ร้านยา', sub: 'ระบบร้านยาและจัดการยา', href: '/documents/products/micro-business-pharmacy' },
-  { icon: '🏨', label: 'โรงแรม / ที่พัก', sub: 'ระบบโรงแรมและห้องพัก', href: '/documents/products/micro-business-hotel' },
-  { icon: '🔧', label: 'งานบริการ / ช่าง', sub: 'ระบบงานบริการและนัดหมาย', href: '/documents/products/micro-business-service' },
-  { icon: '🏠', label: 'ธุรกิจเช่า', sub: 'ระบบบริหารสัญญาเช่า', href: '/documents/products/micro-business-rental' },
-  { icon: '📊', label: 'บัญชี / ใบเสนอราคา / ภาษี', sub: 'Core · บัญชีและเอกสารธุรกิจ', href: '/documents/products/micro-business-suite' },
+  {
+    icon: '🍽️',
+    label: 'ออเดอร์ครัว กับบิลหน้าร้านไม่ตรงกัน',
+    sub: 'เรารวมรับออเดอร์ งานครัว และคิดเงินไว้ในระบบเดียว ของเสีย/ต้นทุนอาหารเห็นได้ทุกวัน',
+    href: '/documents/products/micro-business-fnb',
+  },
+  {
+    icon: '🛒',
+    label: 'สต็อกหน้าร้านไม่ตรง ของหมดก่อนรู้ตัว',
+    sub: 'เราตัดสต็อกทันทีตอนขาย แล้วสรุปยอดขาย สินค้าใกล้หมดให้ดูได้',
+    href: '/documents/products/micro-business-retail',
+  },
+  {
+    icon: '💊',
+    label: 'ล็อตยา วันหมดอายุ ใบสั่งยาตามไม่ทัน',
+    sub: 'เราจัดทะเบียนยาตามล็อตและวันหมดอายุ พร้อมเก็บใบสั่งยาให้ตรวจย้อนกลับได้',
+    href: '/documents/products/micro-business-pharmacy',
+  },
+  {
+    icon: '🏨',
+    label: 'ห้องว่าง ห้องจอง งานแม่บ้าน สับสน',
+    sub: 'เรารวมสถานะห้อง การจอง และงานแม่บ้านไว้ในหน้าเดียว เห็นสิ่งที่ต้องทำทันที',
+    href: '/documents/products/micro-business-hotel',
+  },
+  {
+    icon: '🔧',
+    label: 'นัดหมายงานกับสัญญาบริการหลุด',
+    sub: 'เราเก็บนัดหมาย สัญญา และแจ้งเตือนไว้ที่เดียว ไม่ต้องพึ่งสมุดหรือแชท',
+    href: '/documents/products/micro-business-service',
+  },
+  {
+    icon: '🏠',
+    label: 'งวดค่าเช่า งานซ่อม สัญญากระจัดกระจาย',
+    sub: 'เรารวมทรัพย์สิน สัญญา งวดค่าเช่า และงานซ่อมไว้ในระบบเดียว',
+    href: '/documents/products/micro-business-rental',
+  },
+  {
+    icon: '📊',
+    label: 'เอกสารขาย ค่าใช้จ่าย ภาษี ต้องคีย์ซ้ำ',
+    sub: 'เราทำใบเสนอราคา → ใบแจ้งหนี้ → รับชำระ แล้วจัดทำรายการบัญชีให้โดยอัตโนมัติ',
+    href: '/documents/products/micro-business-suite',
+  },
 ]
 
 export default function BusinessSelector() {
@@ -18,9 +51,9 @@ export default function BusinessSelector() {
     <section className="section-pad" id="choose-app">
       <div className="content-wrap">
         <div className="section-heading">
-          <span className="section-kicker">เลือกให้ตรงธุรกิจ</span>
-          <h2>ธุรกิจคุณแบบไหน? กดเลือกเลย</h2>
-          <p>คลิกเพื่อดูรายละเอียดแอป · ทดลองใช้ฟรี 30 วัน · หรือให้ทีมช่วยเลือกใน LINE</p>
+          <span className="section-kicker">เริ่มจากปัญหาของคุณ</span>
+          <h2>ตอนนี้ร้านคุณติดตรงไหน?</h2>
+          <p>เลือกปัญหาที่เจอ แล้วดูว่าเราแก้ไขให้ได้อย่างไร — ไม่บังคับให้ซื้อ</p>
         </div>
         <div className="business-selector-grid">
           {items.map((item) => (
@@ -28,12 +61,12 @@ export default function BusinessSelector() {
               key={item.label}
               href={item.href}
               className="business-selector-card"
-              onClick={() => track('select_business_type', { label: item.label })}
+              onClick={() => track('select_problem', { problem: item.label })}
             >
               <span className="business-selector-icon" aria-hidden="true">{item.icon}</span>
               <span className="business-selector-label">{item.label}</span>
               <span className="business-selector-sub">{item.sub}</span>
-              <span className="business-selector-cta">เลือกแอปนี้ →</span>
+              <span className="business-selector-cta">ดูวิธีที่เราแก้ →</span>
             </a>
           ))}
           <a
@@ -44,17 +77,11 @@ export default function BusinessSelector() {
             onClick={() => track('cta_line', { location: 'selector' })}
           >
             <span className="business-selector-icon" aria-hidden="true">💬</span>
-            <span className="business-selector-label">ยังไม่แน่ใจ</span>
-            <span className="business-selector-sub">ให้ทีมช่วยเลือก / นัดเดโมใน LINE</span>
-            <span className="business-selector-cta">แชท LINE →</span>
+            <span className="business-selector-label">ปัญหาของคุณไม่ตรงในนี้?</span>
+            <span className="business-selector-sub">เล่าให้เราฟัง แล้วช่วยดูว่ามีระบบไหนแก้ได้</span>
+            <span className="business-selector-cta">คุยกับเราใน LINE →</span>
           </a>
         </div>
-        <p style={{ marginTop: '1.25rem', textAlign: 'center', color: 'var(--text-secondary)', fontSize: '.9rem' }}>
-          พร้อมเริ่มเลย?{' '}
-          <a href={REGISTER_URL} onClick={() => track('cta_register', { location: 'selector' })} style={{ color: 'var(--neon-cyan)', fontWeight: 700 }}>
-            สร้างบัญชีทดลองฟรี 30 วัน →
-          </a>
-        </p>
       </div>
     </section>
   )
