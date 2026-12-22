@@ -6,10 +6,10 @@ type Props = {
   doc: CustomerDoc
 }
 
-function Section({ number, title, items, ordered = false }: { number: string; title: string; items: string[]; ordered?: boolean }) {
+function Section({ id, number, title, items, ordered = false }: { id: string; number: string; title: string; items: string[]; ordered?: boolean }) {
   const List = ordered ? 'ol' : 'ul'
   return (
-    <section className="cdoc-section">
+    <section className="cdoc-section" id={id}>
       <div className="cdoc-section-heading">
         <span aria-hidden="true">{number}</span>
         <h2>{title}</h2>
@@ -72,9 +72,9 @@ export default function CustomerDocPage({ doc }: Props) {
               </ul>
             </section>
 
-            <Section number="02" title="ทำอะไรได้บ้าง" items={doc.canDo} />
-            <Section number="03" title="เริ่มต้นใช้งาน 4 ขั้นตอน" items={doc.start} ordered />
-            <Section number="04" title="งานที่ควรทำเป็นประจำ" items={doc.routine} />
+            <Section id="cdoc-can-do" number="02" title="ทำอะไรได้บ้าง" items={doc.canDo} />
+            <Section id="cdoc-start" number="03" title="เริ่มต้นใช้งาน 4 ขั้นตอน" items={doc.start} ordered />
+            <Section id="cdoc-routine" number="04" title="งานที่ควรทำเป็นประจำ" items={doc.routine} />
 
             <section className="cdoc-section cdoc-warning" id="cdoc-before">
               <div className="cdoc-section-heading"><span aria-hidden="true">05</span><h2>ควรรู้ก่อนทดลอง</h2></div>

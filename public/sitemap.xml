@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mbsuite.dev/</loc></url>
+  <url><loc>https://mbsuite.dev/features</loc></url>
+  <url><loc>https://mbsuite.dev/pricing</loc></url>
   <url><loc>https://mbsuite.dev/marketplace</loc></url>
   <url><loc>https://mbsuite.dev/documents</loc></url>
   <url><loc>https://mbsuite.dev/documents/products</loc></url>

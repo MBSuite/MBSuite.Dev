@@ -2,19 +2,15 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import './App.css'
 import './components/ContentPages.css'
+import './components/DecisionStrip.css'
 import Header from './components/Header'
 import HeroCyber from './components/HeroCyber'
 import BusinessSelector from './components/BusinessSelector'
-import BenefitsShowcase from './components/BenefitsShowcase'
-import CapabilityShowcase from './components/CapabilityShowcase'
-import PluginsModules from './components/PluginsModules'
-import BusinessFlow from './components/BusinessFlow'
-import HowItWorks from './components/HowItWorks'
 import Pricing from './components/Pricing'
 import FAQ from './components/FAQ'
-import CTA from './components/CTA'
-import InfoContent from './components/InfoContent'
-import ArticlesPreview from './components/ArticlesPreview'
+import DecisionStrip from './components/DecisionStrip'
+import FeaturesPage from './components/FeaturesPage'
+import PageIntro from './components/PageIntro'
 import ArticlesPage from './components/ArticlesPage'
 import DocumentsHome from './components/DocumentsHome'
 import CustomerDocsHome from './components/CustomerDocsHome'
@@ -49,7 +45,19 @@ function App() {
       <a className="skip-link" href="#main-content">{t('common.skipToContent')}</a>
       <Header />
       <main id="main-content" tabIndex={-1}>
-        {pathname === '/marketplace' ? (
+        {pathname === '/features' ? (
+          <FeaturesPage />
+        ) : pathname === '/pricing' ? (
+          <>
+            <PageIntro
+              kicker="ราคาและแพ็กเกจ"
+              title="เลือกแพ็กเกจที่ตรงขนาดธุรกิจ"
+              subtitle="ทดลองใช้ฟรี 30 วันก่อนตัดสินใจ · ไม่ต้องมีทีม IT · ราคาไม่รวม VAT 7%"
+            />
+            <Pricing />
+            <FAQ />
+          </>
+        ) : pathname === '/marketplace' ? (
           <Marketplace />
         ) : pathname === '/documents' ? (
           <DocumentsHome />
@@ -73,21 +81,13 @@ function App() {
           <>
             <HeroCyber />
             <BusinessSelector />
-            <BenefitsShowcase />
-            <CapabilityShowcase />
-            <PluginsModules />
-            <BusinessFlow />
-            <InfoContent />
-            <ArticlesPreview />
-            <HowItWorks />
-            <Pricing />
-            <FAQ />
-            <CTA />
+            <DecisionStrip />
           </>
         ) : (
           <NotFoundPage />
         )}
       </main>
+      {pathname !== '/' && pathname !== '/nope' ? <DecisionStrip compact /> : null}
       <Footer />
       <FloatingLineCta />
     </div>

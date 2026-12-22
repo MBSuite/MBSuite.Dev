@@ -8,12 +8,10 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const isHome = window.location.pathname === '/'
   const navItems = [
-    { href: isHome ? '#capabilities' : '/#capabilities', label: t('nav.features') },
-    { href: isHome ? '#howitworks' : '/#howitworks', label: t('nav.howItWorks') },
-    { href: isHome ? '#pricing' : '/#pricing', label: t('nav.pricing') },
+    { href: '/features', label: t('nav.features') },
+    { href: '/pricing', label: t('nav.pricing') },
     { href: '/articles', label: t('nav.articles') },
     { href: '/documents', label: t('nav.documents') },
-    { href: isHome ? '#faq' : '/#faq', label: t('nav.faq') },
     { href: '/help', label: t('nav.help') },
     { href: '/terms', label: t('nav.terms') },
     { href: '/privacy', label: t('nav.privacy') },

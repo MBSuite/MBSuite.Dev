@@ -22,9 +22,9 @@ export default function Footer() {
         <div className="footer-links">
           <div className="footer-link-group">
             <h2>Product</h2>
-            <a href="/#capabilities">Features</a>
-            <a href="/#pricing">Pricing</a>
-            <a href="/#howitworks">How It Works</a>
+            <a href="/features">Features</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/articles">Articles</a>
           </div>
           <div className="footer-link-group">
             <h2>Resources</h2>
