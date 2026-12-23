@@ -1,14 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import LangToggle from './LangToggle'
-import { getRoutePath } from '../route'
 import logo from '/logo.png'
 
-export default function Header() {
+export default function Header({ pathname }: { pathname: string }) {
   const { t } = useTranslation()
   const [menuOpen, setMenuOpen] = useState(false)
-  const routePath = getRoutePath() ?? '/'
-  const isHome = routePath === '/'
+  const isHome = pathname === '/'
   const navItems = [
     { href: '#/features', label: t('nav.features') },
     { href: '#/pricing', label: t('nav.pricing') },

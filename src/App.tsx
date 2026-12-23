@@ -53,7 +53,7 @@ function App() {
   return (
     <div className="site-shell">
       <a className="skip-link" href="#main-content">{t('common.skipToContent')}</a>
-      <Header />
+      <Header pathname={pathname} />
       <main id="main-content" tabIndex={-1}>
         {pathname === '/features' ? (
           <FeaturesPage />

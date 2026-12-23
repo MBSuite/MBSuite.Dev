@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 
 const CONTACT_EMAIL = "grids@microtronic.biz"
@@ -13,6 +14,9 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 function LegalShell({ title, updated, children }: { title: string; updated?: string; children: React.ReactNode }) {
+  useEffect(() => {
+    document.title = `${title} | MBSuite`
+  }, [title])
   return (
     <div className="content-wrap" style={{ padding: '2rem 0 4rem', maxWidth: '52rem' }}>
       <a className="article-back-link" href="#/">← กลับหน้าแรก</a>
