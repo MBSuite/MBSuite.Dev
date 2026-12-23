@@ -66,14 +66,12 @@ MBSuite.Dev เป็น **ตัวอัปเดตเนื้อหาต�
 
 - ลูกค้า/ผู้ประกอบการ สามารถ **ถูกโน้มน้าว** จากการอ่านเนื้อหาใน MBSuite.Dev
 - คลิกปุ่มเพื่อ **ทดลองใช้งาน Suite ทั้งหมด** ได้ (ผ่านการสมัครสมาชิก)
-- ใช้ **ฐานข้อมูลสมาชิกเดียวกันกับ MBSuite หลัก** (Micro-Business-Suite)
-- Manage จากเมนู https://micro-business-suite.vercel.app/admin ที่เดียว — ไม่ซ้ำซ้อน
-- เชื่อมต่อข้อมูลภายในได้ง่ายกว่า (shared DB + SSO)
 
 ### หลักการ
 - MBSuite.Dev = Landing + Docs + Marketplace + Promotions (ไม่มีโปรแกรม itself)
 - MBSuite (Micro-Business-Suite) = Accounting Core + Hub (จัดการบัญชีโดยตรง)
 - Suite ต่าง ๆ = Standalone apps ที่ sync ข้อมูลการเงิน (รายรับ/รายจ่าย) ไป MBS Core
+- ใช้ PostgreSQL ชุดเดียวกันได้ในระดับฐานข้อมูล แต่ **ไม่มี shared SSO** — สมาชิก/ล็อกอินแยกตามแอป (Core จัดการที่ https://micro-business-suite.vercel.app/admin) และเชื่อมข้อมูลผ่าน API/Bridge ที่ยืนยันตัวตน ไม่ใช่ส่ง token ข้ามโดเมน
 
 ## โครงสร้างหลัก
 
@@ -118,6 +116,13 @@ Landing page ใช้ **Neon Cyber aesthetic** (Solana-style):
 
 ## Pricing overview
 
-MBSuite.Dev presents recommended launch subscription prices for seven software systems: Core ฿490/month, Retail ฿390/month, Rental ฿290/month, Pharmacy ฿390/month, Hotel ฿690/month, F&B ฿490/month, and Service ฿290/month. The full seven-system bundle is ฿2,390/month. Annual billing is priced at 10 monthly payments for 12 months of service.
+ราคาปัจจุบันอ้างอิง `AGENTS.md` และ `docs/PRICING-PLAN-2026-11-21.md` ของ Core (ไม่รวม VAT 7%):
 
-Prices exclude hardware and 7% VAT. These are recommended website prices; product checkout and billing configurations have not all been aligned. Confirm activation and billing with the team before payment. Subscription fees do not transfer intellectual property ownership. See [PLAN/price.md](PLAN/price.md) for the detailed schedule and implementation status.
+| Tier | ผู้ใช้ | ธุรกรรม/เดือน | รายเดือน | รายปี |
+|---|---|---|---|---|
+| `TRIAL` | 1 | 30 | ฟรี 30 วัน | — |
+| `STANDARD` | 3 | 500 | ฿299 | ฿2,990 |
+| `PROFESSIONAL` ⭐ | 5 | 2,000 | ฿699 | ฿6,990 |
+| `ENTERPRISE` | 20 | 10,000 | ฿1,499 | ฿14,990 |
+
+Founding pilot: `PROFESSIONAL` ฿499/เดือน หรือ ฿5,490/ปี (ล็อก 12 เดือน, 10 รายแรก). `PERPETUAL` แยกดีพลอย/โดเมนและต้องติดต่อทีม. ตัวเลขราคารายผลิตภัณฑ์แบบเดิม (Core ฿490, Retail ฿390 ฯลฯ) ถูกยกเลิกแล้ว. Product checkout และ billing configuration ยังไม่ได้ align ครบทุกจุด — ยืนยันการเปิดใช้งาน/เรียกเก็บเงินกับทีมก่อนชำระเงิน. ค่าบริการไม่โอนกรรมสิทธิ์ทรัพย์สินทางปัญญา.

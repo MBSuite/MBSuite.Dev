@@ -54,7 +54,7 @@ utils/CacheChefHelper.ts
 | **Day 6‑7** | Merge PRs หลัง Review | รัน `npm run build` ทั้ง 6 โมดูลเพื่อยืนยันว่าไม่มี error |
 
 ### ขั้นตอนพิเศษ (ถ้ามีโค้ดที่ต้องแชร์)
-1. สร้างโฟลเดอร์ **`packages/shared/`** ที่ระดับ root (`/home/neon13/workspace/services/next/00-MAIN-WEB/`) 
+1. สร้างโฟลเดอร์ **`packages/shared/`** ที่ระดับ root (`/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/`) 
 2. ย้าย utility เช่น `CacheHelper.ts` ไปที่นี่ แล้วอัพเดต import ในโมดูลที่ใช้
 3. เพิ่ม `tsconfig.json` path alias `"@shared/*"` เพื่อให้ import สะดวก
 

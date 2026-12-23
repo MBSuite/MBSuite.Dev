@@ -101,13 +101,13 @@ For this project, the only permitted GitHub destination is `https://github.com/M
 
 This exception applies only to these eight project directories:
 
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Suite`
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/MBSuite.Dev`
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Service`
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Retail`
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Rental`
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Pharmacy`
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-Hotel`
-- `/home/neon13/workspace/services/next/00-MAIN-WEB/Micro-Business-FNB`
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Suite`
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/MBSuite.Dev`
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Service`
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Retail`
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Rental`
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Pharmacy`
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-Hotel`
+- `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/Micro-Business-FNB`
 
 Do not publish `.env` files, credentials, secrets, database dumps, customer data, or BACKUP FAMILY content. This project-scoped exception does not change the GridsMicro-only rules for other repositories or family backups.
