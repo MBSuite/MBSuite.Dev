@@ -51,11 +51,12 @@ pnpm run dev
 
 Vite จะแสดง URL สำหรับเปิดเว็บไซต์ในเครื่องหลังเริ่ม dev server
 
-## Routing บน Vercel (SPA fallback)
+## Routing (hash-based)
 
-- แอปเป็น React SPA (client-side routing จาก `src/App.tsx` ตาม `pathname`) แต่ deploy บน Vercel (static) จึงต้องมี rewrite ให้ route ที่ต้องเปิดผ่าน URL โดยตรง ไป `/index.html` เสมอ
-- จุดที่ต้อง rewrite ให้ `/index.html` ได้ (ตอนนี้): `/documents`, `/guide`, `/brochure`, `/articles`, `/marketplace`
-- route ที่มีใน `src/App.tsx` แต่ยังไม่มี rewrite (F-14): `/features`, `/pricing`, `/help`, `/terms`, `/privacy` — ต้องเจ้าของ deploy เพิ่ม
+- แอปใช้ hash routing: route ตั้งจาก `window.location.hash` (เช่น `#/pricing`, `#/articles/<slug>`) ผ่าน helper `src/route.ts` (`getRoutePath()`) ใน `src/App.tsx`
+- ลิงก์ใน header/footer/panel ใช้รูปแบบ `href="#/pricing"` (ไม่ใช้ `href="/pricing"`)
+- anchor ในหน้า (เช่น `#choose-app`, `#cdoc-audience`) ยังใช้รูปแบบ `href="#choose-app"` และไม่ทำให้ route เปลี่ยน
+- ดังนั้น URL ที่เป็น path ตรง (`/pricing`, `/terms` ฯลฯ) จะยังได้ 404 จาก Vercel ถ้าเปิดตรง — ใช้ลิงก์ในแอปแทน
 
 ## คำสั่งที่ใช้ได้
 

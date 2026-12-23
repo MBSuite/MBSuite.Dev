@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import './App.css'
 import './components/ContentPages.css'
@@ -23,11 +23,12 @@ import FloatingLineCta from './components/FloatingLineCta'
 import { HelpPage, NotFoundPage, PrivacyPage, TermsPage } from './components/InfoPages'
 import { getArticleBySlug } from './data/articles'
 import { getCustomerDocBySlug } from './data/customerDocs'
+import { getRoutePath } from './route'
 
 function App() {
   const { i18n, t } = useTranslation()
   const language = i18n.resolvedLanguage ?? i18n.language
-  const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
+  const [pathname, setPathname] = useState<string>(() => getRoutePath() ?? '/')
   const articleSlug = pathname.startsWith('/articles/') ? pathname.slice('/articles/'.length) : ''
   const article = articleSlug ? getArticleBySlug(articleSlug, language) : undefined
   const isArticleRoute = pathname === '/articles' || pathname.startsWith('/articles/')
@@ -39,6 +40,15 @@ function App() {
   useEffect(() => {
     document.documentElement.lang = language
   }, [language])
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const p = getRoutePath()
+      if (p !== null) setPathname(p)
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
 
   return (
     <div className="site-shell">

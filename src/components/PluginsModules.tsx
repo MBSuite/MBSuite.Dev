@@ -5,13 +5,13 @@ import { track } from '../config'
 type Suite = { name: string; desc: string; status: string; logo?: string }
 
 const productGuideByName: Record<string, string> = {
-  'MBSuite Core': '/documents/products/micro-business-suite',
-  'Service Suite': '/documents/products/micro-business-service',
-  'Retail Suite': '/documents/products/micro-business-retail',
-  'F&B Suite': '/documents/products/micro-business-fnb',
-  'Hotel Suite': '/documents/products/micro-business-hotel',
-  'Rental Suite': '/documents/products/micro-business-rental',
-  'Pharmacy Suite': '/documents/products/micro-business-pharmacy',
+  'MBSuite Core': '#/documents/products/micro-business-suite',
+  'Service Suite': '#/documents/products/micro-business-service',
+  'Retail Suite': '#/documents/products/micro-business-retail',
+  'F&B Suite': '#/documents/products/micro-business-fnb',
+  'Hotel Suite': '#/documents/products/micro-business-hotel',
+  'Rental Suite': '#/documents/products/micro-business-rental',
+  'Pharmacy Suite': '#/documents/products/micro-business-pharmacy',
 }
 
 export default function PluginsModules() {

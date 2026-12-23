@@ -28,7 +28,7 @@ export default function ArticlesPage({ article, notFound = false }: ArticlesPage
       <section className="articles-page section-pad">
         <div className="content-wrap article-not-found">
           <h1>{t('articles.notFound')}</h1>
-          <a className="button-primary" href="/articles">{t('articles.backToList')}</a>
+          <a className="button-primary" href="#/articles">{t('articles.backToList')}</a>
         </div>
       </section>
     )
@@ -38,7 +38,7 @@ export default function ArticlesPage({ article, notFound = false }: ArticlesPage
     return (
       <section className="articles-page section-pad">
         <div className="content-wrap">
-          <a className="article-back-link" href="/">{t('articles.backHome')}</a>
+          <a className="article-back-link" href="#/">{t('articles.backHome')}</a>
           <div className="section-heading articles-page-heading">
             <span className="section-kicker">{t('articles.kicker')}</span>
             <h1>{t('articles.title')}</h1>
@@ -55,9 +55,9 @@ export default function ArticlesPage({ article, notFound = false }: ArticlesPage
                     <span>{item.category}</span>
                     <span>{item.readTime}</span>
                   </div>
-                  <h2><a href={`/articles/${item.slug}`}>{item.title}</a></h2>
+                  <h2><a href={`#/articles/${item.slug}`}>{item.title}</a></h2>
                   <p>{item.excerpt}</p>
-                  <a className="article-read-link" href={`/articles/${item.slug}`}>
+                  <a className="article-read-link" href={`#/articles/${item.slug}`}>
                     {t('articles.readMore')} <span aria-hidden="true">→</span>
                   </a>
                 </div>
@@ -73,9 +73,9 @@ export default function ArticlesPage({ article, notFound = false }: ArticlesPage
     <article className="article-detail section-pad">
       <div className="article-reading-wrap">
         <nav className="article-breadcrumbs" aria-label={t('articles.breadcrumbs')}>
-          <a href="/">{t('nav.home')}</a>
+          <a href="#/">{t('nav.home')}</a>
           <span aria-hidden="true">/</span>
-          <a href="/articles">{t('articles.kicker')}</a>
+          <a href="#/articles">{t('articles.kicker')}</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{article.category}</span>
         </nav>
@@ -111,8 +111,8 @@ export default function ArticlesPage({ article, notFound = false }: ArticlesPage
           <p className="article-disclaimer">{t('articles.disclaimer')}</p>
         </div>
         <div className="article-detail-footer">
-          <a className="article-back-link" href="/articles">← {t('articles.backToList')}</a>
-          <a className="button-primary" href="/#pricing">{t('articles.exploreSuite')}</a>
+          <a className="article-back-link" href="#/articles">← {t('articles.backToList')}</a>
+          <a className="button-primary" href="#/pricing">{t('articles.exploreSuite')}</a>
         </div>
       </div>
     </article>

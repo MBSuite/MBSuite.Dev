@@ -24,9 +24,9 @@ export default function UserGuide() {
     <section className="user-guide section-pad">
       <div className="content-wrap">
         <nav className="document-breadcrumbs" aria-label={t('documents.breadcrumbs')}>
-          <a href="/">{t('nav.home')}</a>
+          <a href="#/">{t('nav.home')}</a>
           <span aria-hidden="true">/</span>
-          <a href="/documents">{t('nav.documents')}</a>
+          <a href="#/documents">{t('nav.documents')}</a>
           <span aria-hidden="true">/</span>
           <span aria-current="page">{t('documents.guide.shortTitle')}</span>
         </nav>
@@ -72,8 +72,8 @@ export default function UserGuide() {
           </div>
         </div>
         <div className="document-bottom-links">
-          <a className="button-secondary" href="/documents">{t('documents.backToCenter')}</a>
-          <a className="button-primary" href="/brochure">{t('documents.brochure.open')}</a>
+          <a className="button-secondary" href="#/documents">{t('documents.backToCenter')}</a>
+          <a className="button-primary" href="#/brochure">{t('documents.brochure.open')}</a>
         </div>
       </div>
     </section>

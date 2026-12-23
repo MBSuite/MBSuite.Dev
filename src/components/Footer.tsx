@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="content-wrap footer-inner">
         {/* Brand Section */}
         <div className="footer-brand">
-          <a className="brand-lockup" href="/" aria-label={`${t('common.brand')} — ${t('nav.home')}`}>
+          <a className="brand-lockup" href="#/" aria-label={`${t('common.brand')} — ${t('nav.home')}`}>
             <img src={logo} alt="" />
             <span>{t('common.brand')}</span>
           </a>
@@ -22,18 +22,18 @@ export default function Footer() {
         <div className="footer-links">
           <div className="footer-link-group">
             <h2>Product</h2>
-            <a href="/features">Features</a>
-            <a href="/pricing">Pricing</a>
-            <a href="/articles">Articles</a>
+            <a href="#/features">Features</a>
+            <a href="#/pricing">Pricing</a>
+            <a href="#/articles">Articles</a>
           </div>
           <div className="footer-link-group">
             <h2>Resources</h2>
-            <a href="/documents">Documentation</a>
-            <a href="/guide">User Guide</a>
-            <a href="/marketplace">Marketplace</a>
-            <a href="/help">Help & Support</a>
-            <a href="/terms">Terms</a>
-            <a href="/privacy">Privacy</a>
+            <a href="#/documents">Documentation</a>
+            <a href="#/guide">User Guide</a>
+            <a href="#/marketplace">Marketplace</a>
+            <a href="#/help">Help & Support</a>
+            <a href="#/terms">Terms</a>
+            <a href="#/privacy">Privacy</a>
           </div>
         </div>
 

@@ -11,7 +11,7 @@ export default function Marketplace() {
   return (
     <section className="marketplace-section section-pad">
       <div className="content-wrap">
-        <a className="article-back-link" href="/">{t('articles.backHome')}</a>
+        <a className="article-back-link" href="#/">{t('articles.backHome')}</a>
         <header className="section-heading">
           <span className="section-kicker">{t('marketplace.kicker')}</span>
           <h1>{t('marketplace.title')}</h1>

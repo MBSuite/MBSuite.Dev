@@ -21,7 +21,7 @@ export default function Brochure() {
   return (
     <section className="brochure-page">
       <div className="brochure-toolbar content-wrap">
-        <a className="article-back-link" href="/documents">← {t('documents.backToCenter')}</a>
+        <a className="article-back-link" href="#/documents">← {t('documents.backToCenter')}</a>
         <button className="button-primary brochure-print-button" type="button" onClick={() => window.print()}>
           <span aria-hidden="true">▤</span> {t('documents.brochure.print')}
         </button>
