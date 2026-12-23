@@ -1,0 +1,56 @@
+# REPORT 2026-12-23 — mbsuite.vercel.app 404 (/pricing, /help, /terms, /privacy)
+
+> ขอบเขต: เฉพาะ MBSuite.Dev (`mbsuite.vercel.app`) ตามคำสั่งเจ้าของ 2026-12-23
+> หลักฐาน: `evidence/{pricing,terms,privacy,help}-2026-12-23.png` (ถ่ายจาก browser จริงหลัง deploy)
+
+## อาการ
+
+เปิด URL ตรงได้ `404 NOT_FOUND` ของ Vercel (ไม่ใช่หน้า 404 ของแอป):
+
+```
+/terms     404
+/help      404
+/pricing   404
+/privacy   404
+/features  404
+```
+
+`/`, `/articles`, `/documents`, `/guide`, `/marketplace`, `/brochure` = 200
+
+## สาเหตุ
+
+- แอปเป็น React SPA (static) ที่ Vercel: path ที่ไม่มีไฟล์จริงจะ 404 เว้นแต่มี rewrite
+- Vercel project ไม่มี rewrite สำหรับ `/features`, `/pricing`, `/help`, `/terms`, `/privacy`
+- `00-PRODUCTS/MBSuite.Dev/vercel.json` ถูก `.gitignore` (`00-PRODUCTS/`) จึงไม่ถูก deploy จาก repo นี้
+- **เนื้อหาไม่ได้หาย** — route และเนื้อหาทั้ง 5 อยู่ใน source (`src/App.tsx`, `src/components/InfoPages.tsx`, `Pricing.tsx` ฯลฯ) และอยู่ใน deployed bundle
+
+## การแก้ที่ทำ (ฝั่ง code — commit `a1658f0`)
+
+เปลี่ยน routing เป็น hash-based (`src/route.ts` + `App.tsx` state/hashchange + ลิงก์ทุกจุดเป็น `#/...`)
+
+## ยืนยันหลัง deploy (2026-12-23)
+
+- live home เสิร์ฟ `assets/index-HJwBwBUX.js` = ตรงกับ build ในเครื่อง (deploy ล่าสุดมีโค้ด hash routing แล้ว)
+- live JS มี `#/pricing`, `#/terms`, `#/privacy`, `#/help`
+- คลิก link ใน footer จริงบน live site:
+
+| คลิก | URL หลังคลิก | h1 ที่แสดง | ภาพ |
+|---|---|---|---|
+| Pricing | `#/pricing` | ถ้าเริ่มใช้ จะเสียค่าใช้จ่ายเท่าไหร่ | `evidence/pricing-2026-12-23.png` |
+| Terms | `#/terms` | ข้อกำหนดการให้บริการ | `evidence/terms-2026-12-23.png` |
+| Privacy | `#/privacy` | นโยบายความเป็นส่วนตัว | `evidence/privacy-2026-12-23.png` |
+| Help & Support | `#/help` | ช่วยเหลือและสนับสนุน | `evidence/help-2026-12-23.png` |
+
+## คงค้าง / ข้อจำกัด
+
+- URL แบบ path ตรง (`https://mbsuite.vercel.app/terms`) ยังได้ 404 จาก Vercel ตามธรรมชาติของ hash routing
+- ถ้าต้องการให้ path ตรงใช้ได้ด้วย ต้องเพิ่ม rewrite ใน Vercel Dashboard (project `mbsuite`) หรือที่ project root ที่ถูก deploy จริง:
+  `{ "source": "/(.*)", "destination": "/index.html" }` หรือราย path 5 ตัว
+
+## เพิ่มเติม 2026-12-23: DecisionStrip ชนขอบซ้าย/ขวา
+
+- อาการ: การ์ด "ไม่ต้องตัดสินใจตอนนี้ก็ได้ …" ชนขอบ viewport ทั้งสองข้าง (วัดที่ 390px: ซ้าย 0 → ขวา 375)
+- สาเหตุ: `.decision-strip` ถูก render นอก `content-wrap` และมีแค่ `margin-block` ไม่มี margin ด้านข้าง
+- แก้ (commit `9415b72`): `inline-size: min(1200px, calc(100% - 48px)); margin-inline: auto;`
+- ตรวจหลังแก้ 320/390/768/1280px: gutter 24px ด้านข้าง, กว้างสุด 1200px กลางจอ, ไม่มี horizontal scroll
+- หลักฐาน: `evidence/decision-strip-390-after-2026-12-23.png`
