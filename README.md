@@ -51,6 +51,12 @@ pnpm run dev
 
 Vite จะแสดง URL สำหรับเปิดเว็บไซต์ในเครื่องหลังเริ่ม dev server
 
+## Routing บน Vercel (SPA fallback)
+
+- แอปเป็น React SPA (client-side routing จาก `src/App.tsx` ตาม `pathname`) แต่ deploy บน Vercel (static) จึงต้องมี rewrite ให้ route ที่ต้องเปิดผ่าน URL โดยตรง ไป `/index.html` เสมอ
+- จุดที่ต้อง rewrite ให้ `/index.html` ได้ (ตอนนี้): `/documents`, `/guide`, `/brochure`, `/articles`, `/marketplace`
+- route ที่มีใน `src/App.tsx` แต่ยังไม่มี rewrite (F-14): `/features`, `/pricing`, `/help`, `/terms`, `/privacy` — ต้องเจ้าของ deploy เพิ่ม
+
 ## คำสั่งที่ใช้ได้
 
 ```bash
