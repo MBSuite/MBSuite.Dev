@@ -46,29 +46,34 @@ Last updated: 2026-10-08
 - Default: th (Thai)
 - Supported: th, en (English)
 
-### Pricing (THB) — อัปเดต 2026-11-21 ตาม `docs/PRICING-PLAN-2026-11-21.md`
-ค่าเดิม `MONTHLY 500 / YEARLY 5,750` ถูกแทนที่ด้วยตาราง tier ด้านล่าง (ราคายังไม่รวม VAT 7%)
-โหมดปล่อยครั้งนี้คือ **subscription** — ต้องตั้ง `PRODUCT_MODE=subscription` ใน Core Vercel
-(ถ้าเป็น `perpetual` subscription key จะ verify ไม่ผ่าน)
+### Pricing (THB) — ยึดเว็บสาธารณะ https://mbsuite.vercel.app/ (ตรวจสด 2026-12-23)
+ราคาที่เว็บแสดงจริง (ตรงกับ `PLAN/price.md` และ `src/i18n/{th,en}.json`) ยังไม่รวม VAT 7%:
 
-| Tier | ผู้ใช้ | ธุรกรรม/เดือน | รายเดือน | รายปี (ลด ~17%) |
-|---|---|---|---|---|
-| `TRIAL` | 1 | 30 | ฟรี 30 วัน | — |
-| `STANDARD` | 3 | 500 | ฿299 | ฿2,990 (~฿249/ด.) |
-| `PROFESSIONAL` ⭐ แนะนำ | 5 | 2,000 | ฿699 | ฿6,990 (~฿582/ด.) |
-| `ENTERPRISE` | 20 | 10,000 | ฿1,499 | ฿14,990 (~฿1,249/ด.) |
-| `AUDIT` | — | — | superadmin-only, ขายไม่ได้ | — |
+| แพ็กเกจ | รายเดือน | รายปี |
+|---|---:|---:|
+| Core | ฿490 | ฿4,900 |
+| Retail | ฿390 | ฿3,900 |
+| Rental | ฿290 | ฿2,900 |
+| Pharmacy | ฿390 | ฿3,900 |
+| Hotel | ฿690 | ฿6,900 |
+| F&B | ฿490 | ฿4,900 |
+| Service | ฿290 | ฿2,900 |
+| ครบชุด 7 ระบบ | ฿2,390 | ฿23,900 |
 
-- Founding pilot: `PROFESSIONAL` ฿499/ด. หรือ ฿5,490/ปี **ล็อก 12 เดือน** เฉพาะ 10 รายแรกที่จ่ายในเดือนแรก
-- PERPETUAL: One-time (Contact via Form + GitHub) — **ต้องแยก deployment/domain** ห้ามขายร่วม subscription ใน deployment เดียว
-- ราคาในระบบถูกเขียนผ่าน `price_amount` / `price_currency` ตอนออก license ใน Micro-Business-Admin (internal admin — ใช้เอง ไม่ได้ขาย; อัตโนมัติตาม tier, แก้ได้)
+- รายปี = 10 เดือนสำหรับ 12 เดือน; ราคาไม่รวมฮาร์ดแวร์ ค่าติดตั้ง/migration และงานเชื่อมต่อเฉพาะ
+- **หน้าเว็บคือแนวทางราคาสาธารณะ** แต่ยังไม่มี checkout self-serve/Stripe ที่ align ครบ — ยืนยันกับทีมก่อนรับชำระ
+- **ราคา license ภายในคนละชั้น:** Admin ใช้ค่าเริ่มต้นฟอร์มออก license `STANDARD ฿299 / PROFESSIONAL ฿699 / ENTERPRISE ฿1,499` ยังไม่ align กับราคาเว็บ — ห้ามอ้างว่าเป็นชุดเดียวกันจนกว่าจะแก้และยืนยัน
+- โหมดปล่อยครั้งนี้คือ **subscription** — ต้องตั้ง `PRODUCT_MODE=subscription` ใน Core Vercel (ถ้าเป็น `perpetual` subscription key จะ verify ไม่ผ่าน)
+- ราคาในระบบถูกเขียนผ่าน `price_amount` / `price_currency` ตอนออก license ใน Micro-Business-Admin (internal admin — ใช้เอง ไม่ได้ขาย)
+- `PERPETUAL`: One-time (Contact via Form + GitHub) — **ต้องแยก deployment/domain** ห้ามขายร่วม subscription ใน deployment เดียว
 
-### CTA URLs
-- Subscription Monthly: https://micro-business-suite.vercel.app/checkout?plan=monthly
-- Subscription Yearly:  https://micro-business-suite.vercel.app/checkout?plan=yearly
-- Subscription Login (fallback): https://micro-business-suite.vercel.app/login?callbackUrl=%2F  (มีทดลองใช้ฟรี 30 วัน)
+### CTA URLs (ตรงกับเว็บจริง 2026-12-23)
+- สมัคร/ทดลอง: Core https://micro-business-suite.vercel.app/register · Retail `/register` · Rental `/register` · Pharmacy `/register` · Hotel `/register` · F&B `/register` · Service `/register`
+- สอบถามชุดรวม 7 ระบบ / ดีลพิเศษ: LINE OA https://lin.ee/pg0Cn6v
 - Perpetual Form: https://docs.google.com/forms/d/e/1FAIpQLScINJ7ZxkrgNqsXSsQ4mMOTNs0Q6uk46QBLuUcAJKWmx3_GjA/viewform?usp=publish-editor
 - Perpetual Repo:  https://github.com/MBSuite/Micro-Business-Suite-full
+
+> หมายเหตุ: ลิงก์ Core `/checkout?plan=monthly|yearly` แบบเดิม **ไม่ใช่ CTA ของเว็บสาธารณะปัจจุบัน** (เว็บพาไปหน้าสมัครของแต่ละระบบ/LINE)
 
 ### Subscription Payment Flow (Stripe)
 - Flow: Landing → App /checkout?plan=monthly|yearly → Create Stripe Checkout Session (Server) → Show "Processing/Waiting" page → Redirect to Stripe → Success /billing/success → Cancel /billing/cancel

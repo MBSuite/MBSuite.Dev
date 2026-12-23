@@ -116,8 +116,6 @@ Landing page ใช้ **Neon Cyber aesthetic** (Solana-style):
 
 ## Pricing overview
 
-**ราคาที่เว็บ MBSuite.Dev ใช้อยู่ (PLAN/price.md อัปเดต 2026-12-15 + i18n ของเว็บ):** Core ฿490 · Retail ฿390 · Rental ฿290 · Pharmacy ฿390 · Hotel ฿690 · F&B ฿490 · Service ฿290 ต่อเดือน; Full bundle (ทั้ง 7 ระบบ) ฿2,390/เดือน หรือ ฿23,900/ปี (รายปี = 10 เดือนสำหรับ 12 เดือน). ไม่รวมฮาร์ดแวร์และ VAT 7%.
+ยึดตามเว็บจริง https://mbsuite.vercel.app/ (ตรวจสด 2026-12-23) ซึ่งตรงกับ `PLAN/price.md` และ `src/i18n/{th,en}.json`: Core ฿490 · Retail ฿390 · Rental ฿290 · Pharmacy ฿390 · Hotel ฿690 · F&B ฿490 · Service ฿290 ต่อเดือน; ครบชุด 7 ระบบ ฿2,390/เดือน หรือ ฿23,900/ปี (รายปี = 10 เดือน). ไม่รวมฮาร์ดแวร์และ VAT 7%.
 
-**ราคา license ภายใน Core/MBA (คนละชั้น):** tier `TRIAL` ฟรี 30 วัน · `STANDARD` ฿299 · `PROFESSIONAL` ฿699 · `ENTERPRISE` ฿1,499 ต่อเดือน (รายปี ฿2,990/฿6,990/฿14,990) ตาม `AGENTS.md` / `PRICING-PLAN-2026-11-21` และ `lib/license-pricing.ts` ของ MBA.
-
-ทั้งสองชุด **ยังไม่ถูก align เข้ากับ Stripe Checkout** และอาจขัดกันได้ — ยืนยันการเปิดใช้งาน/เรียกเก็บเงินกับทีมก่อนชำระเงิน และให้เจ้าของเป็นผู้ตัดสินว่าชุดใดเป็น authoritative. ค่าบริการไม่โอนกรรมสิทธิ์ทรัพย์สินทางปัญญา; hardware/installation/custom integration แยกใบเสนอราคา.
+**หมายเหตุ:** Admin ภายในยังมี tier สำหรับออก license (`STANDARD ฿299 / PROFESSIONAL ฿699 / ENTERPRISE ฿1,499`) ซึ่งเป็นคนละชั้นและยังไม่ align กับราคาเว็บ; checkout/Stripe ยังไม่ถูกตั้งให้ตรงทั้งสองชุด. ยืนยันกับทีมก่อนชำระเงิน. ค่าบริการไม่โอนกรรมสิทธิ์ทรัพย์สินทางปัญญา.
