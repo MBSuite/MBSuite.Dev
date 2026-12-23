@@ -116,13 +116,8 @@ Landing page ใช้ **Neon Cyber aesthetic** (Solana-style):
 
 ## Pricing overview
 
-ราคาปัจจุบันอ้างอิง `AGENTS.md` และ `docs/PRICING-PLAN-2026-11-21.md` ของ Core (ไม่รวม VAT 7%):
+**ราคาที่เว็บ MBSuite.Dev ใช้อยู่ (PLAN/price.md อัปเดต 2026-12-15 + i18n ของเว็บ):** Core ฿490 · Retail ฿390 · Rental ฿290 · Pharmacy ฿390 · Hotel ฿690 · F&B ฿490 · Service ฿290 ต่อเดือน; Full bundle (ทั้ง 7 ระบบ) ฿2,390/เดือน หรือ ฿23,900/ปี (รายปี = 10 เดือนสำหรับ 12 เดือน). ไม่รวมฮาร์ดแวร์และ VAT 7%.
 
-| Tier | ผู้ใช้ | ธุรกรรม/เดือน | รายเดือน | รายปี |
-|---|---|---|---|---|
-| `TRIAL` | 1 | 30 | ฟรี 30 วัน | — |
-| `STANDARD` | 3 | 500 | ฿299 | ฿2,990 |
-| `PROFESSIONAL` ⭐ | 5 | 2,000 | ฿699 | ฿6,990 |
-| `ENTERPRISE` | 20 | 10,000 | ฿1,499 | ฿14,990 |
+**ราคา license ภายใน Core/MBA (คนละชั้น):** tier `TRIAL` ฟรี 30 วัน · `STANDARD` ฿299 · `PROFESSIONAL` ฿699 · `ENTERPRISE` ฿1,499 ต่อเดือน (รายปี ฿2,990/฿6,990/฿14,990) ตาม `AGENTS.md` / `PRICING-PLAN-2026-11-21` และ `lib/license-pricing.ts` ของ MBA.
 
-Founding pilot: `PROFESSIONAL` ฿499/เดือน หรือ ฿5,490/ปี (ล็อก 12 เดือน, 10 รายแรก). `PERPETUAL` แยกดีพลอย/โดเมนและต้องติดต่อทีม. ตัวเลขราคารายผลิตภัณฑ์แบบเดิม (Core ฿490, Retail ฿390 ฯลฯ) ถูกยกเลิกแล้ว. Product checkout และ billing configuration ยังไม่ได้ align ครบทุกจุด — ยืนยันการเปิดใช้งาน/เรียกเก็บเงินกับทีมก่อนชำระเงิน. ค่าบริการไม่โอนกรรมสิทธิ์ทรัพย์สินทางปัญญา.
+ทั้งสองชุด **ยังไม่ถูก align เข้ากับ Stripe Checkout** และอาจขัดกันได้ — ยืนยันการเปิดใช้งาน/เรียกเก็บเงินกับทีมก่อนชำระเงิน และให้เจ้าของเป็นผู้ตัดสินว่าชุดใดเป็น authoritative. ค่าบริการไม่โอนกรรมสิทธิ์ทรัพย์สินทางปัญญา; hardware/installation/custom integration แยกใบเสนอราคา.
