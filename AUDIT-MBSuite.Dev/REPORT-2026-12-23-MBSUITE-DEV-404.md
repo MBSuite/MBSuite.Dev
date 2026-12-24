@@ -54,3 +54,14 @@
 - แก้ (commit `9415b72`): `inline-size: min(1200px, calc(100% - 48px)); margin-inline: auto;`
 - ตรวจหลังแก้ 320/390/768/1280px: gutter 24px ด้านข้าง, กว้างสุด 1200px กลางจอ, ไม่มี horizontal scroll
 - หลักฐาน: `evidence/decision-strip-390-after-2026-12-23.png`
+
+## ตรวจซ้ำ 2026-12-24 (หลัง deploy `index-C4it1rbm.js` / `index-DWdj_4Cm.css`)
+
+- live bundle ตรงกับ commit ล่าสุดแล้ว: มี `#/pricing`, `.decision-strip{inline-size:min(1200px,100% - 48px);margin-inline:auto}`, title effect ใน LegalShell
+- 15 route ตัวแทน (home, features, pricing, marketplace, documents, documents/products, terms, privacy, help, guide, brochure, articles, article slug, doc slug, nope) render ครบ · **0 console error**
+- `document.title` ถูกต้องทุกหน้า (terms/privacy/help/nope ไม่ค้าง title เก่า)
+- Header CTA: home `#choose-app`, marketplace `#/` (บั๊ก `93f8952` หายแล้ว)
+- คลิก nav จริง: Pricing, Terms, Privacy, Help & Support, Features → ไป `#/...` ถูกทุกตัว
+- DecisionStrip ที่ 320/390/768/1280: gutter 24px (1280 = 33px กลางจอ) · ไม่มี horizontal scroll ทุกขนาด
+- Mobile menu ☰ ที่ 390px: เปิดได้ 7 ลิงก์
+- ยังเหมือนเดิม: URL แบบ path ตรง (`/terms`, `/help`, `/pricing`, `/privacy`, `/features`) = 404 จาก Vercel ตามธรรมชาติของ hash routing
