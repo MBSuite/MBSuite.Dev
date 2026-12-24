@@ -74,3 +74,10 @@
   2. `src/route.ts` + `src/App.tsx` + ลิงก์ทั้งหมด → กลับมาใช้ **path ตรง** เป็นหลัก, ยังรองรับ `#/...` เก่า
 - ทดสอบบน dev server (SPA fallback จำลอง Vercel): 15 path ตรง render ครบ, title ถูก, 0 console error; hash เก่า `#/pricing` ยังใช้ได้; anchor `#choose-app` ไม่เปลี่ยน route
 - **ยังรอพี่ฆัง push + deploy** เพื่อให้ rewrite กับโค้ดใหม่ขึ้น live → หลัง deploy `/terms`, `/help`, `/pricing`, `/privacy`, `/features` ตรง ๆ จะได้ 200 ไม่ใช่ 404
+
+## ปิดงาน 2026-12-25
+
+- ✅ ปิด F-14 / 404 path ตรง: commit `ac007ed` (`vercel.json` catch-all + path routing + hash Compat) — ทดสอบ dev server 15 path + hash เก่า + anchor ผ่าน, 0 console error · **รอ deploy**
+- ✅ ปิด DecisionStrip edge collision (`9415b72`) — deploy แล้ว 2026-12-24
+- ✅ ปิด Header stale CTA + legal title (`93f8952`) — deploy แล้ว 2026-12-24
+- เอกสารที่ซ้ำ/ล้าหลังถูกลบ (6 ไฟล์) · ไฟล์อ้างอิงจำนวนหน้าคงไว้: `MBSuite.Dev-SITEMAP.md`

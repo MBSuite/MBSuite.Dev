@@ -1,6 +1,6 @@
 # Site Map ละเอียด — MBSuite.Dev
 
-> **อัปเดตล่าสุด 2026-12-23:** ตรวจซ้ำด้วย browser บนเว็บจริง `https://mbsuite.vercel.app` ครบ 26 route · 0 console error · คลิก nav/footer/การ์ด/back link/สลับภาษาได้จริง · หลักฐานภาพชุดใหม่: `evidence-2026-12-23/` · รายละเอียด: `REPORT-2026-12-23-MBSUITE-DEV-404.md` (โฟลเดอร์เดียวกัน)
+> **อัปเดตล่าสุด 2026-12-25:** ตรงกับโค้ด commit `ac007ed` (path ตรง + `vercel.json` catch-all SPA fallback · ยังรองรับ `#/<route>` เก่า) · ตรวจ browser ครบ 26 route · 0 console error · หลักฐานภาพ: `screenshots/` และ `evidence-2026-12-23/` · รายละเอียด: `REPORT-2026-12-23-MBSUITE-DEV-404.md`
 > การตรวจชุดก่อน (2026-12-21) ใช้ local dev server หลัง commit `7599ca1` และ path-based routing · ภาพหลักฐานชุดนั้น: `screenshots/<route>.png`
 > โปรเจกต์: `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/MBSuite.Dev` (Vite + React + TypeScript SPA)
 > URL ที่ใช้จริง: `https://mbsuite.vercel.app` · รูปแบบ URL: path ตรง `/<route>` (SPA fallback ตั้งแต่ 2026-12-24; ยังรองรับ `#/<route>` เก่า)
@@ -17,8 +17,8 @@
 
 ## สรุป (หลังตรวจซ้ำ)
 
-- **ตรวจ live 2026-12-23: 26 route เข้าถึงได้จริง** (เพิ่ม `/features` `/pricing` จากรอบก่อน): หน้าหลัก 1 · features 1 · pricing 1 · marketplace 1 · documents 3 · เอกสารสินค้า 7 · guide 1 · brochure 1 · articles 7 · help 1 · terms 1 · privacy 1 · 404 1
-- แหล่ง routes จริง: `src/App.tsx` (switch บน hash path จาก `src/route.ts`, ไม่มี router library)
+- **26 route ในระบบ** (14 route pattern): หน้าหลัก 1 · features 1 · pricing 1 · marketplace 1 · documents 3 · เอกสารสินค้า 7 · guide 1 · brochure 1 · articles 7 · help 1 · terms 1 · privacy 1 · 404 1
+- แหล่ง routes จริง: `src/App.tsx` (switch บน `getRoutePath()` จาก `src/route.ts` — path ตรงเป็นหลัก, รองรับ hash เก่า; ไม่มี router library)
 - ✅ แก้ไขแล้ว: `/brochure` แสดงข้อความถูกต้อง (ไม่โชว์ key ดิบ) · path ที่ไม่มีจริงขึ้นหน้า **404 "ไม่พบหน้านี้"** · `/documents/products/nope` ขึ้น 404 (ไม่ตกไปหน้าคู่มือเงียบ ๆ)
 - ✅ ปรับปรุงรูปแบบหน้าเนื้อหาใหม่ทั้งชุด (2026-12-21): การ์ดสำหรับบทความ/คู่มือ/โบรชัวร์/Marketplace/คู่มือสินค้า/legal, typography สำหรับอ่านยาว (line-height 1.7–1.8, จำกัดความยาวบรรทัด ~72ch), TOC แบบ sticky ตาม MWG `card` / `typography` / `css-layout`
 - ✅ เพิ่ม PWA baseline (2026-12-21): `manifest.webmanifest` + `theme-color` + icons 192/512 + `sw.js` (network-first) → ติดตั้งเป็นแอปได้ (installable baseline)
@@ -262,6 +262,13 @@
 - `vercel.json` เปลี่ยนเป็น catch-all `{ "source": "/(.*)", "destination": "/index.html" }` → `/terms`, `/help`, `/pricing`, `/privacy`, `/features` และ path อื่นไม่ 404 อีกต่อไป (รอ deploy)
 - ลิงก์ภายในเปลี่ยนกลับเป็น path ตรง · `src/route.ts` อ่าน `pathname` และยังรองรับ `#/...` เก่า
 - ทดสอบ dev server ครบ 15 path ตรง + hash เก่า + anchor `#choose-app` ผ่านทั้งหมด, 0 console error
+
+## อัปเดต 2026-12-25 — สถานะเอกสารตรงกับโค้ด (commit `ac007ed`)
+
+- เอกสารที่ปิด/ซ้ำซ้อนถูกลบออก: `docs/AUDIT.md`, `docs/AUDIT-CHECKLIST.md`, `docs/BACKLOG.md`, `docs/LOGIN_PROBLEM_RESOLVED.md`, `docs/COMPETITOR-ANALYSIS-FLOWACCOUNT copy.md`, `docs/COMPETITOR-COMPARISON-MBS copy.md`
+- ไฟล์อ้างอิงจำนวนหน้า (ห้ามลบ): `AUDIT-MBSuite.Dev/MBSuite.Dev-SITEMAP.md` + `01-DOCS/SITEMAP-2026-12-21.md` (repo นอก)
+- โค้ดล่าสุด: path ตรงเป็นหลัก, `vercel.json` rewrite `/(.*)` → `/index.html`, ยังรองรับ `#/<route>` เก่า · ทดสอบ dev server ครบ 15 path + hash เก่า + anchor ผ่าน, 0 console error
+- ยังรอ deploy commit `ac007ed` เพื่อให้ path ตรงบน live ไม่ 404
 
 ## โฟลเดอร์ที่เก็บรูปภาพของเว็บนี้
 
