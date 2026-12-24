@@ -65,3 +65,12 @@
 - DecisionStrip ที่ 320/390/768/1280: gutter 24px (1280 = 33px กลางจอ) · ไม่มี horizontal scroll ทุกขนาด
 - Mobile menu ☰ ที่ 390px: เปิดได้ 7 ลิงก์
 - ยังเหมือนเดิม: URL แบบ path ตรง (`/terms`, `/help`, `/pricing`, `/privacy`, `/features`) = 404 จาก Vercel ตามธรรมชาติของ hash routing
+
+## อัปเดต 2026-12-24 — แก้ปัญหา SEO/path ตรงให้จบ
+
+- สาเหตุที่ยัง 404: Vercel ตอบ 404 ก่อน SPA (host ไม่มี rewrite ให้ path เหล่านี้) — แก้โค้ด React อย่างเดียวไม่พอ
+- แก้ 2 ชั้น:
+  1. `vercel.json` → `{ "source": "/(.*)", "destination": "/index.html" }` (catch-all SPA fallback; ไฟล์จริงใน `public/` / `assets/` ยังเสิร์ฟก่อน)
+  2. `src/route.ts` + `src/App.tsx` + ลิงก์ทั้งหมด → กลับมาใช้ **path ตรง** เป็นหลัก, ยังรองรับ `#/...` เก่า
+- ทดสอบบน dev server (SPA fallback จำลอง Vercel): 15 path ตรง render ครบ, title ถูก, 0 console error; hash เก่า `#/pricing` ยังใช้ได้; anchor `#choose-app` ไม่เปลี่ยน route
+- **ยังรอพี่ฆัง push + deploy** เพื่อให้ rewrite กับโค้ดใหม่ขึ้น live → หลัง deploy `/terms`, `/help`, `/pricing`, `/privacy`, `/features` ตรง ๆ จะได้ 200 ไม่ใช่ 404

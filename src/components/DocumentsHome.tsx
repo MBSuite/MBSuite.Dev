@@ -21,7 +21,7 @@ export default function DocumentsHome() {
   return (
     <section className="documents-home section-pad">
       <div className="content-wrap">
-        <a className="article-back-link" href="#/">{t('articles.backHome')}</a>
+        <a className="article-back-link" href="/">{t('articles.backHome')}</a>
         <header className="section-heading documents-heading">
           <span className="section-kicker">{t('documents.home.kicker')}</span>
           <h1>{t('documents.home.title')}</h1>

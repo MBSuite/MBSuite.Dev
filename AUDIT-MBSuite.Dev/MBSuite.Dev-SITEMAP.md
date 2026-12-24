@@ -3,7 +3,7 @@
 > **อัปเดตล่าสุด 2026-12-23:** ตรวจซ้ำด้วย browser บนเว็บจริง `https://mbsuite.vercel.app` ครบ 26 route · 0 console error · คลิก nav/footer/การ์ด/back link/สลับภาษาได้จริง · หลักฐานภาพชุดใหม่: `evidence-2026-12-23/` · รายละเอียด: `REPORT-2026-12-23-MBSUITE-DEV-404.md` (โฟลเดอร์เดียวกัน)
 > การตรวจชุดก่อน (2026-12-21) ใช้ local dev server หลัง commit `7599ca1` และ path-based routing · ภาพหลักฐานชุดนั้น: `screenshots/<route>.png`
 > โปรเจกต์: `/home/neon13/workspaces/employee1/MBSuite/00-PRODUCTS/MBSuite.Dev` (Vite + React + TypeScript SPA)
-> URL ที่ใช้จริง: `https://mbsuite.vercel.app` · รูปแบบ URL: `/#/<route>` (hash routing ตั้งแต่ 2026-12-23)
+> URL ที่ใช้จริง: `https://mbsuite.vercel.app` · รูปแบบ URL: path ตรง `/<route>` (SPA fallback ตั้งแต่ 2026-12-24; ยังรองรับ `#/<route>` เก่า)
 
 ## ไฟล์ที่ได้จากงานนี้
 
@@ -258,9 +258,10 @@
 - Header ปุ่ม "ดูแพ็กเกจ" ค้าง href `#choose-app` ทุกหน้า — เพราะ React Compiler memoize Header ที่อ่าน `window.location.hash` ตอน render → แก้โดยส่ง `pathname` เป็น prop
 - `document.title` ค้างจากหน้าเดิมใน `/terms` `/privacy` `/help` `/nope` → เพิ่ม effect ตั้ง title ใน `LegalShell`
 
-ข้อจำกัดที่ยังเหลือ:
-- URL แบบ path ตรง (`/terms`, `/help`, `/pricing`, `/privacy`, `/features`) ยังได้ 404 จาก Vercel ตามธรรมชาติของ hash routing — เข้าผ่านลิงก์ในแอปหรือ `/#/terms`
-- DecisionStrip ชนขอบซ้าย/ขวาบนมือถือ แก้ในเครื่องแล้ว (`9415b72`) ยังรอ deploy
+อัปเดต 2026-12-24 (แก้ปัญหา SEO/path ตรง):
+- `vercel.json` เปลี่ยนเป็น catch-all `{ "source": "/(.*)", "destination": "/index.html" }` → `/terms`, `/help`, `/pricing`, `/privacy`, `/features` และ path อื่นไม่ 404 อีกต่อไป (รอ deploy)
+- ลิงก์ภายในเปลี่ยนกลับเป็น path ตรง · `src/route.ts` อ่าน `pathname` และยังรองรับ `#/...` เก่า
+- ทดสอบ dev server ครบ 15 path ตรง + hash เก่า + anchor `#choose-app` ผ่านทั้งหมด, 0 console error
 
 ## โฟลเดอร์ที่เก็บรูปภาพของเว็บนี้
 

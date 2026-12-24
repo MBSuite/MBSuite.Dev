@@ -25,9 +25,9 @@ export default function ArticlesPreview() {
                   <span>{article.category}</span>
                   <span>{article.readTime}</span>
                 </div>
-                <h3><a href={`#/articles/${article.slug}`}>{article.title}</a></h3>
+                <h3><a href={`/articles/${article.slug}`}>{article.title}</a></h3>
                 <p>{article.excerpt}</p>
-                <a className="article-card-link" href={`#/articles/${article.slug}`}>
+                <a className="article-card-link" href={`/articles/${article.slug}`}>
                   {t('articles.readMore')} <span aria-hidden="true">→</span>
                 </a>
               </div>
@@ -35,7 +35,7 @@ export default function ArticlesPreview() {
           ))}
         </div>
         <div className="articles-preview-action">
-          <a className="btn-neon" href="#/articles">{t('articles.viewAll')}</a>
+          <a className="btn-neon" href="/articles">{t('articles.viewAll')}</a>
         </div>
       </div>
     </section>

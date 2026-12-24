@@ -28,7 +28,7 @@ import { getRoutePath } from './route'
 function App() {
   const { i18n, t } = useTranslation()
   const language = i18n.resolvedLanguage ?? i18n.language
-  const [pathname, setPathname] = useState<string>(() => getRoutePath() ?? '/')
+  const [pathname, setPathname] = useState<string>(() => getRoutePath())
   const articleSlug = pathname.startsWith('/articles/') ? pathname.slice('/articles/'.length) : ''
   const article = articleSlug ? getArticleBySlug(articleSlug, language) : undefined
   const isArticleRoute = pathname === '/articles' || pathname.startsWith('/articles/')
@@ -42,12 +42,13 @@ function App() {
   }, [language])
 
   useEffect(() => {
-    const onHashChange = () => {
-      const p = getRoutePath()
-      if (p !== null) setPathname(p)
+    const syncRoute = () => setPathname(getRoutePath())
+    window.addEventListener('hashchange', syncRoute)
+    window.addEventListener('popstate', syncRoute)
+    return () => {
+      window.removeEventListener('hashchange', syncRoute)
+      window.removeEventListener('popstate', syncRoute)
     }
-    window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
 
   return (

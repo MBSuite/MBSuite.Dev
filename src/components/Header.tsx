@@ -8,19 +8,19 @@ export default function Header({ pathname }: { pathname: string }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const isHome = pathname === '/'
   const navItems = [
-    { href: '#/features', label: t('nav.features') },
-    { href: '#/pricing', label: t('nav.pricing') },
-    { href: '#/articles', label: t('nav.articles') },
-    { href: '#/documents', label: t('nav.documents') },
-    { href: '#/help', label: t('nav.help') },
-    { href: '#/terms', label: t('nav.terms') },
-    { href: '#/privacy', label: t('nav.privacy') },
+    { href: '/features', label: t('nav.features') },
+    { href: '/pricing', label: t('nav.pricing') },
+    { href: '/articles', label: t('nav.articles') },
+    { href: '/documents', label: t('nav.documents') },
+    { href: '/help', label: t('nav.help') },
+    { href: '/terms', label: t('nav.terms') },
+    { href: '/privacy', label: t('nav.privacy') },
   ]
 
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a className="brand-lockup" href="#/" aria-label={`${t('common.brand')} — ${t('nav.home')}`}>
+        <a className="brand-lockup" href="/" aria-label={`${t('common.brand')} — ${t('nav.home')}`}>
           <img src={logo} alt="" className="h-8 w-auto" />
           <span>{t('common.brand')}</span>
         </a>
@@ -30,7 +30,7 @@ export default function Header({ pathname }: { pathname: string }) {
           ))}
         </nav>
         <div className="header-actions">
-          <a className="header-cta" href={isHome ? '#choose-app' : '#/'}>{t('common.getStarted')}</a>
+          <a className="header-cta" href={isHome ? '#choose-app' : '/#choose-app'}>{t('common.getStarted')}</a>
           <LangToggle />
           <button
             className="mobile-menu-button"

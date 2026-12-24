@@ -30,7 +30,7 @@ export default function CustomerDocPage({ doc }: Props) {
     <article className="cdoc-page section-pad">
       <div className="content-wrap">
         <div className="cdoc-toolbar">
-          <a className="cdoc-back" href="#/documents/products">← กลับไปเลือกคู่มือ</a>
+          <a className="cdoc-back" href="/documents/products">← กลับไปเลือกคู่มือ</a>
           <button className="cdoc-print" type="button" onClick={() => window.print()}>
             <span aria-hidden="true">▤</span> พิมพ์ / บันทึก PDF
           </button>
@@ -104,8 +104,8 @@ export default function CustomerDocPage({ doc }: Props) {
         </div>
 
         <div className="cdoc-bottom-links">
-          <a className="cdoc-button-secondary" href="#/documents/products">← เลือกคู่มือโปรแกรมอื่น</a>
-          <a className="cdoc-button-secondary" href="#/guide">คู่มือเริ่มต้นใช้งานระบบบัญชี</a>
+          <a className="cdoc-button-secondary" href="/documents/products">← เลือกคู่มือโปรแกรมอื่น</a>
+          <a className="cdoc-button-secondary" href="/guide">คู่มือเริ่มต้นใช้งานระบบบัญชี</a>
         </div>
 
         <div className="cdoc-footer-note">

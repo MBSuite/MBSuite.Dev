@@ -30,7 +30,7 @@ export default function Hero() {
               {t('hero.ctaPrimary')}
             </a>
             <a
-              href="#/pricing"
+              href="/pricing"
               className="button-secondary"
             >
               {t('hero.ctaSecondary')}

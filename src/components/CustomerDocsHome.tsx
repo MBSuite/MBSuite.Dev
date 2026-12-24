@@ -10,7 +10,7 @@ export default function CustomerDocsHome() {
   return (
     <section className="cdoc-home section-pad">
       <div className="content-wrap">
-        <a className="cdoc-back" href="#/documents">← กลับศูนย์เอกสาร</a>
+        <a className="cdoc-back" href="/documents">← กลับศูนย์เอกสาร</a>
         <header className="cdoc-heading">
           <span className="section-kicker">เอกสารสำหรับลูกค้า</span>
           <h1>คู่มือเลือกและเริ่มใช้ MBSuite</h1>
@@ -36,7 +36,7 @@ export default function CustomerDocsHome() {
               <h2>{doc.name}</h2>
               <p className="cdoc-card-tagline">{doc.tagline}</p>
               <p className="cdoc-card-audience"><strong>เหมาะกับ:</strong> {doc.audience.slice(0, 2).join(', ')}</p>
-              <a className="cdoc-card-link" href={`#/documents/products/${doc.slug}`}>
+              <a className="cdoc-card-link" href={`/documents/products/${doc.slug}`}>
                 อ่านคู่มือ <span aria-hidden="true">→</span>
               </a>
             </article>
